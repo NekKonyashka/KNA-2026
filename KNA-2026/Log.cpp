@@ -81,9 +81,9 @@ namespace Log {
 
 	static std::string TypeName(IT::IDDATATYPE t) {
 		switch (t) {
-		case IT::NUM: return "NUMBER";
-		case IT::SMNUM: return "SMALLNUMBER";
-		case IT::TXT: return "TEXT";
+		case IT::NUM: return "NUMB";
+		case IT::SMNUM: return "SMLNUM";
+		case IT::TXT: return "TXT";
 		case IT::VOID: return "VOID";
 		default: return "UNDEF";
 		}
@@ -221,7 +221,7 @@ namespace Log {
 		for (unsigned short k = 0; k < mfst.storestate.size(); k++) {
 			MFST::MfstState state = mfst.storestate.c[k];
 			GRB::Rule rule = mfst.grebach.getRule(state.nrule);
-			*f.stream << std::left << std::setw(6) << k + 1 << rule.getCRule(buf, state.nrulechain) << "\n";
+			*f.stream << std::left << std::setw(6) << k + 1 << std::setw(6) << state.lenta_position  << rule.getCRule(buf, state.nrulechain) << "\n";
 		}
 		Close(f);
 	}

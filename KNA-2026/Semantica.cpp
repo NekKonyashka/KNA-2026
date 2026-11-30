@@ -90,12 +90,23 @@ namespace SEM {
 		return prev == LEX_FUNCTION || next == LEX_COLON || prev == LEX_AS;
 	}
 
-	// Ѕыло ли до лексемы pos объ€вление записи “» idx
+	// Ѕыло ли до лексемы pos завершено объ€вление записи “» idx. ќбъ€вление с начальным значением
+	// (i : t = E ;) завершаетс€ только на своей ';', поэтому x : number = x; - использование до объ€влени€.
 	static bool DeclaredBefore(LT::LexTable& lt, unsigned int idx, int pos) {
 		for (int j = 0; j < pos; j++) {
-			if (lt.table[j].lexema == LEX_ID && lt.table[j].idxTi == idx && IsDecl(lt, j)) return true;
+			if (lt.table[j].lexema != LEX_ID || lt.table[j].idxTi != idx || !IsDecl(lt, j)) continue;
+			bool init = j + 3 < lt.size && lt.table[j + 1].lexema == LEX_COLON && lt.table[j + 3].lexema == LEX_EQUALS;
+			if (!init || Semi(lt, j + 3) < pos) return true;
 		}
 		return false;
+	}
+
+	// ѕервое ли это использование (не объ€вление) записи “» idx: об ошибке 300/310 сообщаетс€ один раз на запись
+	static bool FirstUse(LT::LexTable& lt, unsigned int idx, int pos) {
+		for (int j = 0; j < pos; j++) {
+			if (lt.table[j].lexema == LEX_ID && lt.table[j].idxTi == idx && !IsDecl(lt, j)) return false;
+		}
+		return true;
 	}
 
 	// —чЄтчик цикла: его запись “» создаЄтс€ на лексеме сразу после as ('|')
@@ -136,16 +147,15 @@ namespace SEM {
 					break;
 				}
 				IT::Entry& fe = it.table[callee.idxTi];
-				if (n < 0 || n >(int)st.size()) Fail(308, callee);
 				if (fe.iddatatype == IT::UNDEF) {          // им€ не объ€влено: ошибка уже выдана CheckUsage
-					st.resize(st.size() - n);
+					st.resize(n < st.size() ? st.size() - n : 0);
 					st.push_back({ IT::UNDEF, false, 0, false, i });
 					break;
 				}
 				if (fe.idtype != IT::F) Fail(325, callee);
 				auto& f = fe.value.vfunc;
 				if (f.paramCount < 0) {                    // сигнатура не собрана
-					st.resize(st.size() - n);
+					st.resize(n < st.size() ? st.size() - n : 0);
 					st.push_back({ IT::UNDEF, false, 0, false, i });
 					break;
 				}
@@ -335,8 +345,8 @@ namespace SEM {
 					if (b.idtype == IT::L || a.id != b.id) continue;
 					if (b.idtype == IT::V && b.iddatatype == IT::UNDEF) continue;
 					bool fa = a.idtype == IT::F, fb = b.idtype == IT::F;
-					if (fa && fb) FailIT(302, lt, b);
-					if (fa != fb) FailIT(302, lt, b);
+					if (fa != fb) continue;                    // блок и переменна€ с одним именем допустимы (п. 1.15)
+					if (fa) FailIT(302, lt, b);
 					if (a.scope == b.scope) FailIT(301, lt, b);
 				}
 			}
@@ -361,13 +371,13 @@ namespace SEM {
 				}
 				IT::Entry& ie = it.table[e.idxTi];
 				if (decl) {
-					if (ie.idtype == IT::F && IsBuiltin(ie.id) && !isFuncDecl) Fail(303, e);
+					if (IsBuiltin(ie.id) && !isFuncDecl) Fail(303, e);               // переменна€, параметр или счЄтчик с именем библиотечной функции
 					if (DeclaredBefore(lt, e.idxTi, i)) Fail(ie.idtype == IT::F ? 302 : 301, e);
 					continue;
 				}
 				if (ie.idtype == IT::F && IsBuiltin(ie.id)) continue;
-				// ошибка выдаЄтс€ один раз на запись “» - на первом еЄ вхождении (idxfirstLE)
-				if (ie.idxfirstLE == i && !DeclaredBefore(lt, e.idxTi, i)) {
+				// ошибка выдаЄтс€ один раз на запись “» - на первом еЄ использовании до завершени€ объ€влени€
+				if (!DeclaredBefore(lt, e.idxTi, i) && FirstUse(lt, e.idxTi, i)) {
 					Fail(next == LEX_LEFTHESIS ? 310 : 300, e);
 				}
 			}

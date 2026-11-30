@@ -70,9 +70,6 @@ namespace POLISH {
                 }
                 else if (c == LEX_ID || c == LEX_NUMBER) {
                     bool call = i + 1 < lt.size && lt.table[i + 1].lexema == LEX_LEFTHESIS;
-                    if (c == LEX_NUMBER && !call) {     // тип без скобок - не операнд
-                        return -1;
-                    }
                     i = call ? SkipParens(lt, i + 1) : i + 1;   // id, id(...) или тип(...)
                     operand = false;
                 }
@@ -208,11 +205,6 @@ namespace POLISH {
             lt.table[k++].lexema = LEX_FILL;
         }
         return len;
-    }
-
-    bool PolishNotation(int lex_pos, LT::LexTable& lt, IT::IdTable& it) {
-        int semi = FindSemicolon(lt, lex_pos);
-        return semi < lt.size && Convert(lt, lex_pos, semi, true) >= 0;
     }
 
     bool CheckExpressions(LT::LexTable& lt, IT::IdTable& it) {

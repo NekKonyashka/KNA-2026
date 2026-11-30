@@ -1,854 +1,423 @@
 Шаг : Правило             Входная лента                 Стек               
-0   : S->fm()>tRe         fm()>ti:t=l;i:t;i~i;rl;ef     S$                  
+0   : S->fm()>tRe         fi()>di:t=l;i:t=i;efm()>t     S$                  
 0   : SAVESTATE:          1
-0   :                     fm()>ti:t=l;i:t;i~i;rl;ef     fm()>tRe$           
-1   :                     m()>ti:t=l;i:t;i~i;rl;efi     m()>tRe$            
-2   :                     ()>ti:t=l;i:t;i~i;rl;efi(     ()>tRe$             
-3   :                     )>ti:t=l;i:t;i~i;rl;efi(i     )>tRe$              
-4   :                     >ti:t=l;i:t;i~i;rl;efi(i:     >tRe$               
-5   :                     ti:t=l;i:t;i~i;rl;efi(i:t     tRe$                
-6   :                     i:t=l;i:t;i~i;rl;efi(i:t,     Re$                 
-7   : R->iAR              i:t=l;i:t;i~i;rl;efi(i:t,     Re$                 
-7   : SAVESTATE:          2
-7   :                     i:t=l;i:t;i~i;rl;efi(i:t,     iARe$               
-8   :                     :t=l;i:t;i~i;rl;efi(i:t,i     ARe$                
-9   : A->:t;              :t=l;i:t;i~i;rl;efi(i:t,i     ARe$                
-9   : SAVESTATE:          3
-9   :                     :t=l;i:t;i~i;rl;efi(i:t,i     :t;Re$              
-10  :                     t=l;i:t;i~i;rl;efi(i:t,i:     t;Re$               
-11  :                     =l;i:t;i~i;rl;efi(i:t,i:t     ;Re$                
+0   :                     fi()>di:t=l;i:t=i;efm()>t     fm()>tRe$           
+1   :                     i()>di:t=l;i:t=i;efm()>tr     m()>tRe$            
+2   : TS_NOK/NS_NORULECHAIN
+2   : RESSTATE            
+2   :                     fi()>di:t=l;i:t=i;efm()>t     S$                  
+3   : S->fm()>tReS        fi()>di:t=l;i:t=i;efm()>t     S$                  
+3   : SAVESTATE:          1
+3   :                     fi()>di:t=l;i:t=i;efm()>t     fm()>tReS$          
+4   :                     i()>di:t=l;i:t=i;efm()>tr     m()>tReS$           
+5   : TS_NOK/NS_NORULECHAIN
+5   : RESSTATE            
+5   :                     fi()>di:t=l;i:t=i;efm()>t     S$                  
+6   : S->fi()>tRe         fi()>di:t=l;i:t=i;efm()>t     S$                  
+6   : SAVESTATE:          1
+6   :                     fi()>di:t=l;i:t=i;efm()>t     fi()>tRe$           
+7   :                     i()>di:t=l;i:t=i;efm()>tr     i()>tRe$            
+8   :                     ()>di:t=l;i:t=i;efm()>trl     ()>tRe$             
+9   :                     )>di:t=l;i:t=i;efm()>trl;     )>tRe$              
+10  :                     >di:t=l;i:t=i;efm()>trl;e     >tRe$               
+11  :                     di:t=l;i:t=i;efm()>trl;e$     tRe$                
 12  : TS_NOK/NS_NORULECHAIN
 12  : RESSTATE            
-12  :                     :t=l;i:t;i~i;rl;efi(i:t,i     ARe$                
-13  : A->:t=E;            :t=l;i:t;i~i;rl;efi(i:t,i     ARe$                
-13  : SAVESTATE:          3
-13  :                     :t=l;i:t;i~i;rl;efi(i:t,i     :t=E;Re$            
-14  :                     t=l;i:t;i~i;rl;efi(i:t,i:     t=E;Re$             
-15  :                     =l;i:t;i~i;rl;efi(i:t,i:t     =E;Re$              
-16  :                     l;i:t;i~i;rl;efi(i:t,i:t,     E;Re$               
-17  : E->l                l;i:t;i~i;rl;efi(i:t,i:t,     E;Re$               
-17  : SAVESTATE:          4
-17  :                     l;i:t;i~i;rl;efi(i:t,i:t,     l;Re$               
-18  :                     ;i:t;i~i;rl;efi(i:t,i:t,i     ;Re$                
-19  :                     i:t;i~i;rl;efi(i:t,i:t,i:     Re$                 
-20  : R->iAR              i:t;i~i;rl;efi(i:t,i:t,i:     Re$                 
-20  : SAVESTATE:          5
-20  :                     i:t;i~i;rl;efi(i:t,i:t,i:     iARe$               
-21  :                     :t;i~i;rl;efi(i:t,i:t,i:t     ARe$                
-22  : A->:t;              :t;i~i;rl;efi(i:t,i:t,i:t     ARe$                
-22  : SAVESTATE:          6
-22  :                     :t;i~i;rl;efi(i:t,i:t,i:t     :t;Re$              
-23  :                     t;i~i;rl;efi(i:t,i:t,i:t,     t;Re$               
-24  :                     ;i~i;rl;efi(i:t,i:t,i:t,i     ;Re$                
-25  :                     i~i;rl;efi(i:t,i:t,i:t,i:     Re$                 
-26  : R->iAR              i~i;rl;efi(i:t,i:t,i:t,i:     Re$                 
-26  : SAVESTATE:          7
-26  :                     i~i;rl;efi(i:t,i:t,i:t,i:     iARe$               
-27  :                     ~i;rl;efi(i:t,i:t,i:t,i:t     ARe$                
-28  : A->~E;              ~i;rl;efi(i:t,i:t,i:t,i:t     ARe$                
-28  : SAVESTATE:          8
-28  :                     ~i;rl;efi(i:t,i:t,i:t,i:t     ~E;Re$              
-29  :                     i;rl;efi(i:t,i:t,i:t,i:t,     E;Re$               
-30  : E->i                i;rl;efi(i:t,i:t,i:t,i:t,     E;Re$               
-30  : SAVESTATE:          9
-30  :                     i;rl;efi(i:t,i:t,i:t,i:t,     i;Re$               
-31  :                     ;rl;efi(i:t,i:t,i:t,i:t,i     ;Re$                
-32  :                     rl;efi(i:t,i:t,i:t,i:t,i:     Re$                 
-33  : R->rE;              rl;efi(i:t,i:t,i:t,i:t,i:     Re$                 
-33  : SAVESTATE:          10
-33  :                     rl;efi(i:t,i:t,i:t,i:t,i:     rE;e$               
-34  :                     l;efi(i:t,i:t,i:t,i:t,i:t     E;e$                
-35  : E->l                l;efi(i:t,i:t,i:t,i:t,i:t     E;e$                
-35  : SAVESTATE:          11
-35  :                     l;efi(i:t,i:t,i:t,i:t,i:t     l;e$                
-36  :                     ;efi(i:t,i:t,i:t,i:t,i:t,     ;e$                 
-37  :                     efi(i:t,i:t,i:t,i:t,i:t,i     e$                  
-38  :                     fi(i:t,i:t,i:t,i:t,i:t,i:     $                   
-39  : TS_NOK/NS_NORULECHAIN
-39  : RESSTATE            
-39  :                     l;efi(i:t,i:t,i:t,i:t,i:t     E;e$                
-40  : E->lM               l;efi(i:t,i:t,i:t,i:t,i:t     E;e$                
-40  : SAVESTATE:          11
-40  :                     l;efi(i:t,i:t,i:t,i:t,i:t     lM;e$               
-41  :                     ;efi(i:t,i:t,i:t,i:t,i:t,     M;e$                
-42  : TNS_NORULECHAIN/NS_NORULE
-42  : RESSTATE            
-42  :                     l;efi(i:t,i:t,i:t,i:t,i:t     E;e$                
-43  : TNS_NORULECHAIN/NS_NORULE
-43  : RESSTATE            
-43  :                     rl;efi(i:t,i:t,i:t,i:t,i:     Re$                 
-44  : TNS_NORULECHAIN/NS_NORULE
-44  : RESSTATE            
-44  :                     i;rl;efi(i:t,i:t,i:t,i:t,     E;Re$               
-45  : E->i(W)             i;rl;efi(i:t,i:t,i:t,i:t,     E;Re$               
-45  : SAVESTATE:          9
-45  :                     i;rl;efi(i:t,i:t,i:t,i:t,     i(W);Re$            
-46  :                     ;rl;efi(i:t,i:t,i:t,i:t,i     (W);Re$             
-47  : TS_NOK/NS_NORULECHAIN
-47  : RESSTATE            
-47  :                     i;rl;efi(i:t,i:t,i:t,i:t,     E;Re$               
-48  : E->i()              i;rl;efi(i:t,i:t,i:t,i:t,     E;Re$               
-48  : SAVESTATE:          9
-48  :                     i;rl;efi(i:t,i:t,i:t,i:t,     i();Re$             
-49  :                     ;rl;efi(i:t,i:t,i:t,i:t,i     ();Re$              
-50  : TS_NOK/NS_NORULECHAIN
-50  : RESSTATE            
-50  :                     i;rl;efi(i:t,i:t,i:t,i:t,     E;Re$               
-51  : E->iM               i;rl;efi(i:t,i:t,i:t,i:t,     E;Re$               
-51  : SAVESTATE:          9
-51  :                     i;rl;efi(i:t,i:t,i:t,i:t,     iM;Re$              
-52  :                     ;rl;efi(i:t,i:t,i:t,i:t,i     M;Re$               
-53  : TNS_NORULECHAIN/NS_NORULE
-53  : RESSTATE            
-53  :                     i;rl;efi(i:t,i:t,i:t,i:t,     E;Re$               
-54  : E->i(W)M            i;rl;efi(i:t,i:t,i:t,i:t,     E;Re$               
-54  : SAVESTATE:          9
-54  :                     i;rl;efi(i:t,i:t,i:t,i:t,     i(W)M;Re$           
-55  :                     ;rl;efi(i:t,i:t,i:t,i:t,i     (W)M;Re$            
-56  : TS_NOK/NS_NORULECHAIN
-56  : RESSTATE            
-56  :                     i;rl;efi(i:t,i:t,i:t,i:t,     E;Re$               
-57  : E->i()M             i;rl;efi(i:t,i:t,i:t,i:t,     E;Re$               
-57  : SAVESTATE:          9
-57  :                     i;rl;efi(i:t,i:t,i:t,i:t,     i()M;Re$            
-58  :                     ;rl;efi(i:t,i:t,i:t,i:t,i     ()M;Re$             
-59  : TS_NOK/NS_NORULECHAIN
-59  : RESSTATE            
-59  :                     i;rl;efi(i:t,i:t,i:t,i:t,     E;Re$               
-60  : TNS_NORULECHAIN/NS_NORULE
-60  : RESSTATE            
-60  :                     ~i;rl;efi(i:t,i:t,i:t,i:t     ARe$                
-61  : TNS_NORULECHAIN/NS_NORULE
-61  : RESSTATE            
-61  :                     i~i;rl;efi(i:t,i:t,i:t,i:     Re$                 
-62  : TNS_NORULECHAIN/NS_NORULE
-62  : RESSTATE            
-62  :                     :t;i~i;rl;efi(i:t,i:t,i:t     ARe$                
-63  : A->:t=E;            :t;i~i;rl;efi(i:t,i:t,i:t     ARe$                
-63  : SAVESTATE:          6
-63  :                     :t;i~i;rl;efi(i:t,i:t,i:t     :t=E;Re$            
-64  :                     t;i~i;rl;efi(i:t,i:t,i:t,     t=E;Re$             
-65  :                     ;i~i;rl;efi(i:t,i:t,i:t,i     =E;Re$              
+12  :                     fi()>di:t=l;i:t=i;efm()>t     S$                  
+13  : S->fi()>tReS        fi()>di:t=l;i:t=i;efm()>t     S$                  
+13  : SAVESTATE:          1
+13  :                     fi()>di:t=l;i:t=i;efm()>t     fi()>tReS$          
+14  :                     i()>di:t=l;i:t=i;efm()>tr     i()>tReS$           
+15  :                     ()>di:t=l;i:t=i;efm()>trl     ()>tReS$            
+16  :                     )>di:t=l;i:t=i;efm()>trl;     )>tReS$             
+17  :                     >di:t=l;i:t=i;efm()>trl;e     >tReS$              
+18  :                     di:t=l;i:t=i;efm()>trl;e$     tReS$               
+19  : TS_NOK/NS_NORULECHAIN
+19  : RESSTATE            
+19  :                     fi()>di:t=l;i:t=i;efm()>t     S$                  
+20  : S->fi(F)>tRe        fi()>di:t=l;i:t=i;efm()>t     S$                  
+20  : SAVESTATE:          1
+20  :                     fi()>di:t=l;i:t=i;efm()>t     fi(F)>tRe$          
+21  :                     i()>di:t=l;i:t=i;efm()>tr     i(F)>tRe$           
+22  :                     ()>di:t=l;i:t=i;efm()>trl     (F)>tRe$            
+23  :                     )>di:t=l;i:t=i;efm()>trl;     F)>tRe$             
+24  : TNS_NORULECHAIN/NS_NORULE
+24  : RESSTATE            
+24  :                     fi()>di:t=l;i:t=i;efm()>t     S$                  
+25  : S->fi(F)>tReS       fi()>di:t=l;i:t=i;efm()>t     S$                  
+25  : SAVESTATE:          1
+25  :                     fi()>di:t=l;i:t=i;efm()>t     fi(F)>tReS$         
+26  :                     i()>di:t=l;i:t=i;efm()>tr     i(F)>tReS$          
+27  :                     ()>di:t=l;i:t=i;efm()>trl     (F)>tReS$           
+28  :                     )>di:t=l;i:t=i;efm()>trl;     F)>tReS$            
+29  : TNS_NORULECHAIN/NS_NORULE
+29  : RESSTATE            
+29  :                     fi()>di:t=l;i:t=i;efm()>t     S$                  
+30  : S->fi()>de          fi()>di:t=l;i:t=i;efm()>t     S$                  
+30  : SAVESTATE:          1
+30  :                     fi()>di:t=l;i:t=i;efm()>t     fi()>de$            
+31  :                     i()>di:t=l;i:t=i;efm()>tr     i()>de$             
+32  :                     ()>di:t=l;i:t=i;efm()>trl     ()>de$              
+33  :                     )>di:t=l;i:t=i;efm()>trl;     )>de$               
+34  :                     >di:t=l;i:t=i;efm()>trl;e     >de$                
+35  :                     di:t=l;i:t=i;efm()>trl;e$     de$                 
+36  :                     i:t=l;i:t=i;efm()>trl;e$      e$                  
+37  : TS_NOK/NS_NORULECHAIN
+37  : RESSTATE            
+37  :                     fi()>di:t=l;i:t=i;efm()>t     S$                  
+38  : S->fi()>deS         fi()>di:t=l;i:t=i;efm()>t     S$                  
+38  : SAVESTATE:          1
+38  :                     fi()>di:t=l;i:t=i;efm()>t     fi()>deS$           
+39  :                     i()>di:t=l;i:t=i;efm()>tr     i()>deS$            
+40  :                     ()>di:t=l;i:t=i;efm()>trl     ()>deS$             
+41  :                     )>di:t=l;i:t=i;efm()>trl;     )>deS$              
+42  :                     >di:t=l;i:t=i;efm()>trl;e     >deS$               
+43  :                     di:t=l;i:t=i;efm()>trl;e$     deS$                
+44  :                     i:t=l;i:t=i;efm()>trl;e$      eS$                 
+45  : TS_NOK/NS_NORULECHAIN
+45  : RESSTATE            
+45  :                     fi()>di:t=l;i:t=i;efm()>t     S$                  
+46  : S->fi()>dVe         fi()>di:t=l;i:t=i;efm()>t     S$                  
+46  : SAVESTATE:          1
+46  :                     fi()>di:t=l;i:t=i;efm()>t     fi()>dVe$           
+47  :                     i()>di:t=l;i:t=i;efm()>tr     i()>dVe$            
+48  :                     ()>di:t=l;i:t=i;efm()>trl     ()>dVe$             
+49  :                     )>di:t=l;i:t=i;efm()>trl;     )>dVe$              
+50  :                     >di:t=l;i:t=i;efm()>trl;e     >dVe$               
+51  :                     di:t=l;i:t=i;efm()>trl;e$     dVe$                
+52  :                     i:t=l;i:t=i;efm()>trl;e$      Ve$                 
+53  : V->iA               i:t=l;i:t=i;efm()>trl;e$      Ve$                 
+53  : SAVESTATE:          2
+53  :                     i:t=l;i:t=i;efm()>trl;e$      iAe$                
+54  :                     :t=l;i:t=i;efm()>trl;e$       Ae$                 
+55  : A->:t;              :t=l;i:t=i;efm()>trl;e$       Ae$                 
+55  : SAVESTATE:          3
+55  :                     :t=l;i:t=i;efm()>trl;e$       :t;e$               
+56  :                     t=l;i:t=i;efm()>trl;e$        t;e$                
+57  :                     =l;i:t=i;efm()>trl;e$         ;e$                 
+58  : TS_NOK/NS_NORULECHAIN
+58  : RESSTATE            
+58  :                     :t=l;i:t=i;efm()>trl;e$       Ae$                 
+59  : A->:t=E;            :t=l;i:t=i;efm()>trl;e$       Ae$                 
+59  : SAVESTATE:          3
+59  :                     :t=l;i:t=i;efm()>trl;e$       :t=E;e$             
+60  :                     t=l;i:t=i;efm()>trl;e$        t=E;e$              
+61  :                     =l;i:t=i;efm()>trl;e$         =E;e$               
+62  :                     l;i:t=i;efm()>trl;e$          E;e$                
+63  : E->l                l;i:t=i;efm()>trl;e$          E;e$                
+63  : SAVESTATE:          4
+63  :                     l;i:t=i;efm()>trl;e$          l;e$                
+64  :                     ;i:t=i;efm()>trl;e$           ;e$                 
+65  :                     i:t=i;efm()>trl;e$            e$                  
 66  : TS_NOK/NS_NORULECHAIN
 66  : RESSTATE            
-66  :                     :t;i~i;rl;efi(i:t,i:t,i:t     ARe$                
-67  : TNS_NORULECHAIN/NS_NORULE
-67  : RESSTATE            
-67  :                     i:t;i~i;rl;efi(i:t,i:t,i:     Re$                 
-68  : TNS_NORULECHAIN/NS_NORULE
-68  : RESSTATE            
-68  :                     l;i:t;i~i;rl;efi(i:t,i:t,     E;Re$               
-69  : E->lM               l;i:t;i~i;rl;efi(i:t,i:t,     E;Re$               
-69  : SAVESTATE:          4
-69  :                     l;i:t;i~i;rl;efi(i:t,i:t,     lM;Re$              
-70  :                     ;i:t;i~i;rl;efi(i:t,i:t,i     M;Re$               
+66  :                     l;i:t=i;efm()>trl;e$          E;e$                
+67  : E->lM               l;i:t=i;efm()>trl;e$          E;e$                
+67  : SAVESTATE:          4
+67  :                     l;i:t=i;efm()>trl;e$          lM;e$               
+68  :                     ;i:t=i;efm()>trl;e$           M;e$                
+69  : TNS_NORULECHAIN/NS_NORULE
+69  : RESSTATE            
+69  :                     l;i:t=i;efm()>trl;e$          E;e$                
+70  : TNS_NORULECHAIN/NS_NORULE
+70  : RESSTATE            
+70  :                     :t=l;i:t=i;efm()>trl;e$       Ae$                 
 71  : TNS_NORULECHAIN/NS_NORULE
 71  : RESSTATE            
-71  :                     l;i:t;i~i;rl;efi(i:t,i:t,     E;Re$               
-72  : TNS_NORULECHAIN/NS_NORULE
-72  : RESSTATE            
-72  :                     :t=l;i:t;i~i;rl;efi(i:t,i     ARe$                
-73  : TNS_NORULECHAIN/NS_NORULE
-73  : RESSTATE            
-73  :                     i:t=l;i:t;i~i;rl;efi(i:t,     Re$                 
-74  : TNS_NORULECHAIN/NS_NORULE
-74  : RESSTATE            
-74  :                     fm()>ti:t=l;i:t;i~i;rl;ef     S$                  
-75  : S->fm()>tReS        fm()>ti:t=l;i:t;i~i;rl;ef     S$                  
-75  : SAVESTATE:          1
-75  :                     fm()>ti:t=l;i:t;i~i;rl;ef     fm()>tReS$          
-76  :                     m()>ti:t=l;i:t;i~i;rl;efi     m()>tReS$           
-77  :                     ()>ti:t=l;i:t;i~i;rl;efi(     ()>tReS$            
-78  :                     )>ti:t=l;i:t;i~i;rl;efi(i     )>tReS$             
-79  :                     >ti:t=l;i:t;i~i;rl;efi(i:     >tReS$              
-80  :                     ti:t=l;i:t;i~i;rl;efi(i:t     tReS$               
-81  :                     i:t=l;i:t;i~i;rl;efi(i:t,     ReS$                
-82  : R->iAR              i:t=l;i:t;i~i;rl;efi(i:t,     ReS$                
-82  : SAVESTATE:          2
-82  :                     i:t=l;i:t;i~i;rl;efi(i:t,     iAReS$              
-83  :                     :t=l;i:t;i~i;rl;efi(i:t,i     AReS$               
-84  : A->:t;              :t=l;i:t;i~i;rl;efi(i:t,i     AReS$               
-84  : SAVESTATE:          3
-84  :                     :t=l;i:t;i~i;rl;efi(i:t,i     :t;ReS$             
-85  :                     t=l;i:t;i~i;rl;efi(i:t,i:     t;ReS$              
-86  :                     =l;i:t;i~i;rl;efi(i:t,i:t     ;ReS$               
-87  : TS_NOK/NS_NORULECHAIN
-87  : RESSTATE            
-87  :                     :t=l;i:t;i~i;rl;efi(i:t,i     AReS$               
-88  : A->:t=E;            :t=l;i:t;i~i;rl;efi(i:t,i     AReS$               
-88  : SAVESTATE:          3
-88  :                     :t=l;i:t;i~i;rl;efi(i:t,i     :t=E;ReS$           
-89  :                     t=l;i:t;i~i;rl;efi(i:t,i:     t=E;ReS$            
-90  :                     =l;i:t;i~i;rl;efi(i:t,i:t     =E;ReS$             
-91  :                     l;i:t;i~i;rl;efi(i:t,i:t,     E;ReS$              
-92  : E->l                l;i:t;i~i;rl;efi(i:t,i:t,     E;ReS$              
-92  : SAVESTATE:          4
-92  :                     l;i:t;i~i;rl;efi(i:t,i:t,     l;ReS$              
-93  :                     ;i:t;i~i;rl;efi(i:t,i:t,i     ;ReS$               
-94  :                     i:t;i~i;rl;efi(i:t,i:t,i:     ReS$                
-95  : R->iAR              i:t;i~i;rl;efi(i:t,i:t,i:     ReS$                
-95  : SAVESTATE:          5
-95  :                     i:t;i~i;rl;efi(i:t,i:t,i:     iAReS$              
-96  :                     :t;i~i;rl;efi(i:t,i:t,i:t     AReS$               
-97  : A->:t;              :t;i~i;rl;efi(i:t,i:t,i:t     AReS$               
-97  : SAVESTATE:          6
-97  :                     :t;i~i;rl;efi(i:t,i:t,i:t     :t;ReS$             
-98  :                     t;i~i;rl;efi(i:t,i:t,i:t,     t;ReS$              
-99  :                     ;i~i;rl;efi(i:t,i:t,i:t,i     ;ReS$               
-100 :                     i~i;rl;efi(i:t,i:t,i:t,i:     ReS$                
-101 : R->iAR              i~i;rl;efi(i:t,i:t,i:t,i:     ReS$                
-101 : SAVESTATE:          7
-101 :                     i~i;rl;efi(i:t,i:t,i:t,i:     iAReS$              
-102 :                     ~i;rl;efi(i:t,i:t,i:t,i:t     AReS$               
-103 : A->~E;              ~i;rl;efi(i:t,i:t,i:t,i:t     AReS$               
-103 : SAVESTATE:          8
-103 :                     ~i;rl;efi(i:t,i:t,i:t,i:t     ~E;ReS$             
-104 :                     i;rl;efi(i:t,i:t,i:t,i:t,     E;ReS$              
-105 : E->i                i;rl;efi(i:t,i:t,i:t,i:t,     E;ReS$              
-105 : SAVESTATE:          9
-105 :                     i;rl;efi(i:t,i:t,i:t,i:t,     i;ReS$              
-106 :                     ;rl;efi(i:t,i:t,i:t,i:t,i     ;ReS$               
-107 :                     rl;efi(i:t,i:t,i:t,i:t,i:     ReS$                
-108 : R->rE;              rl;efi(i:t,i:t,i:t,i:t,i:     ReS$                
-108 : SAVESTATE:          10
-108 :                     rl;efi(i:t,i:t,i:t,i:t,i:     rE;eS$              
-109 :                     l;efi(i:t,i:t,i:t,i:t,i:t     E;eS$               
-110 : E->l                l;efi(i:t,i:t,i:t,i:t,i:t     E;eS$               
-110 : SAVESTATE:          11
-110 :                     l;efi(i:t,i:t,i:t,i:t,i:t     l;eS$               
-111 :                     ;efi(i:t,i:t,i:t,i:t,i:t,     ;eS$                
-112 :                     efi(i:t,i:t,i:t,i:t,i:t,i     eS$                 
-113 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-114 : S->fm()>tRe         fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-114 : SAVESTATE:          12
-114 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     fm()>tRe$           
-115 :                     i(i:t,i:t,i:t,i:t,i:t,i:t     m()>tRe$            
-116 : TS_NOK/NS_NORULECHAIN
+71  :                     i:t=l;i:t=i;efm()>trl;e$      Ve$                 
+72  : V->iAV              i:t=l;i:t=i;efm()>trl;e$      Ve$                 
+72  : SAVESTATE:          2
+72  :                     i:t=l;i:t=i;efm()>trl;e$      iAVe$               
+73  :                     :t=l;i:t=i;efm()>trl;e$       AVe$                
+74  : A->:t;              :t=l;i:t=i;efm()>trl;e$       AVe$                
+74  : SAVESTATE:          3
+74  :                     :t=l;i:t=i;efm()>trl;e$       :t;Ve$              
+75  :                     t=l;i:t=i;efm()>trl;e$        t;Ve$               
+76  :                     =l;i:t=i;efm()>trl;e$         ;Ve$                
+77  : TS_NOK/NS_NORULECHAIN
+77  : RESSTATE            
+77  :                     :t=l;i:t=i;efm()>trl;e$       AVe$                
+78  : A->:t=E;            :t=l;i:t=i;efm()>trl;e$       AVe$                
+78  : SAVESTATE:          3
+78  :                     :t=l;i:t=i;efm()>trl;e$       :t=E;Ve$            
+79  :                     t=l;i:t=i;efm()>trl;e$        t=E;Ve$             
+80  :                     =l;i:t=i;efm()>trl;e$         =E;Ve$              
+81  :                     l;i:t=i;efm()>trl;e$          E;Ve$               
+82  : E->l                l;i:t=i;efm()>trl;e$          E;Ve$               
+82  : SAVESTATE:          4
+82  :                     l;i:t=i;efm()>trl;e$          l;Ve$               
+83  :                     ;i:t=i;efm()>trl;e$           ;Ve$                
+84  :                     i:t=i;efm()>trl;e$            Ve$                 
+85  : V->iA               i:t=i;efm()>trl;e$            Ve$                 
+85  : SAVESTATE:          5
+85  :                     i:t=i;efm()>trl;e$            iAe$                
+86  :                     :t=i;efm()>trl;e$             Ae$                 
+87  : A->:t;              :t=i;efm()>trl;e$             Ae$                 
+87  : SAVESTATE:          6
+87  :                     :t=i;efm()>trl;e$             :t;e$               
+88  :                     t=i;efm()>trl;e$              t;e$                
+89  :                     =i;efm()>trl;e$               ;e$                 
+90  : TS_NOK/NS_NORULECHAIN
+90  : RESSTATE            
+90  :                     :t=i;efm()>trl;e$             Ae$                 
+91  : A->:t=E;            :t=i;efm()>trl;e$             Ae$                 
+91  : SAVESTATE:          6
+91  :                     :t=i;efm()>trl;e$             :t=E;e$             
+92  :                     t=i;efm()>trl;e$              t=E;e$              
+93  :                     =i;efm()>trl;e$               =E;e$               
+94  :                     i;efm()>trl;e$                E;e$                
+95  : E->i                i;efm()>trl;e$                E;e$                
+95  : SAVESTATE:          7
+95  :                     i;efm()>trl;e$                i;e$                
+96  :                     ;efm()>trl;e$                 ;e$                 
+97  :                     efm()>trl;e$                  e$                  
+98  :                     fm()>trl;e$                   $                   
+99  : TS_NOK/NS_NORULECHAIN
+99  : RESSTATE            
+99  :                     i;efm()>trl;e$                E;e$                
+100 : E->i(W)             i;efm()>trl;e$                E;e$                
+100 : SAVESTATE:          7
+100 :                     i;efm()>trl;e$                i(W);e$             
+101 :                     ;efm()>trl;e$                 (W);e$              
+102 : TS_NOK/NS_NORULECHAIN
+102 : RESSTATE            
+102 :                     i;efm()>trl;e$                E;e$                
+103 : E->i()              i;efm()>trl;e$                E;e$                
+103 : SAVESTATE:          7
+103 :                     i;efm()>trl;e$                i();e$              
+104 :                     ;efm()>trl;e$                 ();e$               
+105 : TS_NOK/NS_NORULECHAIN
+105 : RESSTATE            
+105 :                     i;efm()>trl;e$                E;e$                
+106 : E->iM               i;efm()>trl;e$                E;e$                
+106 : SAVESTATE:          7
+106 :                     i;efm()>trl;e$                iM;e$               
+107 :                     ;efm()>trl;e$                 M;e$                
+108 : TNS_NORULECHAIN/NS_NORULE
+108 : RESSTATE            
+108 :                     i;efm()>trl;e$                E;e$                
+109 : E->i(W)M            i;efm()>trl;e$                E;e$                
+109 : SAVESTATE:          7
+109 :                     i;efm()>trl;e$                i(W)M;e$            
+110 :                     ;efm()>trl;e$                 (W)M;e$             
+111 : TS_NOK/NS_NORULECHAIN
+111 : RESSTATE            
+111 :                     i;efm()>trl;e$                E;e$                
+112 : E->i()M             i;efm()>trl;e$                E;e$                
+112 : SAVESTATE:          7
+112 :                     i;efm()>trl;e$                i()M;e$             
+113 :                     ;efm()>trl;e$                 ()M;e$              
+114 : TS_NOK/NS_NORULECHAIN
+114 : RESSTATE            
+114 :                     i;efm()>trl;e$                E;e$                
+115 : TNS_NORULECHAIN/NS_NORULE
+115 : RESSTATE            
+115 :                     :t=i;efm()>trl;e$             Ae$                 
+116 : TNS_NORULECHAIN/NS_NORULE
 116 : RESSTATE            
-116 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-117 : S->fm()>tReS        fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-117 : SAVESTATE:          12
-117 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     fm()>tReS$          
-118 :                     i(i:t,i:t,i:t,i:t,i:t,i:t     m()>tReS$           
-119 : TS_NOK/NS_NORULECHAIN
-119 : RESSTATE            
-119 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-120 : S->fi()>tRe         fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-120 : SAVESTATE:          12
-120 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     fi()>tRe$           
-121 :                     i(i:t,i:t,i:t,i:t,i:t,i:t     i()>tRe$            
-122 :                     (i:t,i:t,i:t,i:t,i:t,i:t,     ()>tRe$             
-123 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     )>tRe$              
-124 : TS_NOK/NS_NORULECHAIN
-124 : RESSTATE            
-124 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-125 : S->fi()>tReS        fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-125 : SAVESTATE:          12
-125 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     fi()>tReS$          
-126 :                     i(i:t,i:t,i:t,i:t,i:t,i:t     i()>tReS$           
-127 :                     (i:t,i:t,i:t,i:t,i:t,i:t,     ()>tReS$            
-128 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     )>tReS$             
-129 : TS_NOK/NS_NORULECHAIN
-129 : RESSTATE            
-129 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-130 : S->fi(F)>tRe        fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-130 : SAVESTATE:          12
-130 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     fi(F)>tRe$          
-131 :                     i(i:t,i:t,i:t,i:t,i:t,i:t     i(F)>tRe$           
-132 :                     (i:t,i:t,i:t,i:t,i:t,i:t,     (F)>tRe$            
-133 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-134 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-134 : SAVESTATE:          13
-134 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t)>tRe$           
-135 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t)>tRe$            
-136 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t)>tRe$             
-137 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     )>tRe$              
-138 : TS_NOK/NS_NORULECHAIN
-138 : RESSTATE            
-138 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-139 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-139 : SAVESTATE:          13
-139 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t,F)>tRe$         
-140 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t,F)>tRe$          
-141 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t,F)>tRe$           
-142 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     ,F)>tRe$            
-143 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-144 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-144 : SAVESTATE:          14
-144 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t)>tRe$           
-145 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t)>tRe$            
-146 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t)>tRe$             
-147 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     )>tRe$              
-148 : TS_NOK/NS_NORULECHAIN
+116 :                     i:t=i;efm()>trl;e$            Ve$                 
+117 : V->iAV              i:t=i;efm()>trl;e$            Ve$                 
+117 : SAVESTATE:          5
+117 :                     i:t=i;efm()>trl;e$            iAVe$               
+118 :                     :t=i;efm()>trl;e$             AVe$                
+119 : A->:t;              :t=i;efm()>trl;e$             AVe$                
+119 : SAVESTATE:          6
+119 :                     :t=i;efm()>trl;e$             :t;Ve$              
+120 :                     t=i;efm()>trl;e$              t;Ve$               
+121 :                     =i;efm()>trl;e$               ;Ve$                
+122 : TS_NOK/NS_NORULECHAIN
+122 : RESSTATE            
+122 :                     :t=i;efm()>trl;e$             AVe$                
+123 : A->:t=E;            :t=i;efm()>trl;e$             AVe$                
+123 : SAVESTATE:          6
+123 :                     :t=i;efm()>trl;e$             :t=E;Ve$            
+124 :                     t=i;efm()>trl;e$              t=E;Ve$             
+125 :                     =i;efm()>trl;e$               =E;Ve$              
+126 :                     i;efm()>trl;e$                E;Ve$               
+127 : E->i                i;efm()>trl;e$                E;Ve$               
+127 : SAVESTATE:          7
+127 :                     i;efm()>trl;e$                i;Ve$               
+128 :                     ;efm()>trl;e$                 ;Ve$                
+129 :                     efm()>trl;e$                  Ve$                 
+130 : TNS_NORULECHAIN/NS_NORULE
+130 : RESSTATE            
+130 :                     i;efm()>trl;e$                E;Ve$               
+131 : E->i(W)             i;efm()>trl;e$                E;Ve$               
+131 : SAVESTATE:          7
+131 :                     i;efm()>trl;e$                i(W);Ve$            
+132 :                     ;efm()>trl;e$                 (W);Ve$             
+133 : TS_NOK/NS_NORULECHAIN
+133 : RESSTATE            
+133 :                     i;efm()>trl;e$                E;Ve$               
+134 : E->i()              i;efm()>trl;e$                E;Ve$               
+134 : SAVESTATE:          7
+134 :                     i;efm()>trl;e$                i();Ve$             
+135 :                     ;efm()>trl;e$                 ();Ve$              
+136 : TS_NOK/NS_NORULECHAIN
+136 : RESSTATE            
+136 :                     i;efm()>trl;e$                E;Ve$               
+137 : E->iM               i;efm()>trl;e$                E;Ve$               
+137 : SAVESTATE:          7
+137 :                     i;efm()>trl;e$                iM;Ve$              
+138 :                     ;efm()>trl;e$                 M;Ve$               
+139 : TNS_NORULECHAIN/NS_NORULE
+139 : RESSTATE            
+139 :                     i;efm()>trl;e$                E;Ve$               
+140 : E->i(W)M            i;efm()>trl;e$                E;Ve$               
+140 : SAVESTATE:          7
+140 :                     i;efm()>trl;e$                i(W)M;Ve$           
+141 :                     ;efm()>trl;e$                 (W)M;Ve$            
+142 : TS_NOK/NS_NORULECHAIN
+142 : RESSTATE            
+142 :                     i;efm()>trl;e$                E;Ve$               
+143 : E->i()M             i;efm()>trl;e$                E;Ve$               
+143 : SAVESTATE:          7
+143 :                     i;efm()>trl;e$                i()M;Ve$            
+144 :                     ;efm()>trl;e$                 ()M;Ve$             
+145 : TS_NOK/NS_NORULECHAIN
+145 : RESSTATE            
+145 :                     i;efm()>trl;e$                E;Ve$               
+146 : TNS_NORULECHAIN/NS_NORULE
+146 : RESSTATE            
+146 :                     :t=i;efm()>trl;e$             AVe$                
+147 : TNS_NORULECHAIN/NS_NORULE
+147 : RESSTATE            
+147 :                     i:t=i;efm()>trl;e$            Ve$                 
+148 : TNS_NORULECHAIN/NS_NORULE
 148 : RESSTATE            
-148 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-149 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-149 : SAVESTATE:          14
-149 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t,F)>tRe$         
-150 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t,F)>tRe$          
-151 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t,F)>tRe$           
-152 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     ,F)>tRe$            
-153 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-154 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-154 : SAVESTATE:          15
-154 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t)>tRe$           
-155 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t)>tRe$            
-156 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t)>tRe$             
-157 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     )>tRe$              
-158 : TS_NOK/NS_NORULECHAIN
-158 : RESSTATE            
-158 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-159 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-159 : SAVESTATE:          15
-159 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t,F)>tRe$         
-160 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t,F)>tRe$          
-161 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t,F)>tRe$           
-162 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     ,F)>tRe$            
-163 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-164 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-164 : SAVESTATE:          16
-164 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t)>tRe$           
-165 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t)>tRe$            
-166 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t)>tRe$             
-167 :                     ,i:t,i:t,i:t,i:t,i:t,i:t)     )>tRe$              
-168 : TS_NOK/NS_NORULECHAIN
-168 : RESSTATE            
-168 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-169 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-169 : SAVESTATE:          16
-169 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t,F)>tRe$         
-170 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t,F)>tRe$          
-171 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t,F)>tRe$           
-172 :                     ,i:t,i:t,i:t,i:t,i:t,i:t)     ,F)>tRe$            
-173 :                     i:t,i:t,i:t,i:t,i:t,i:t)>     F)>tRe$             
-174 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t)>     F)>tRe$             
-174 : SAVESTATE:          17
-174 :                     i:t,i:t,i:t,i:t,i:t,i:t)>     i:t)>tRe$           
-175 :                     :t,i:t,i:t,i:t,i:t,i:t)>d     :t)>tRe$            
-176 :                     t,i:t,i:t,i:t,i:t,i:t)>de     t)>tRe$             
-177 :                     ,i:t,i:t,i:t,i:t,i:t)>de$     )>tRe$              
-178 : TS_NOK/NS_NORULECHAIN
+148 :                     l;i:t=i;efm()>trl;e$          E;Ve$               
+149 : E->lM               l;i:t=i;efm()>trl;e$          E;Ve$               
+149 : SAVESTATE:          4
+149 :                     l;i:t=i;efm()>trl;e$          lM;Ve$              
+150 :                     ;i:t=i;efm()>trl;e$           M;Ve$               
+151 : TNS_NORULECHAIN/NS_NORULE
+151 : RESSTATE            
+151 :                     l;i:t=i;efm()>trl;e$          E;Ve$               
+152 : TNS_NORULECHAIN/NS_NORULE
+152 : RESSTATE            
+152 :                     :t=l;i:t=i;efm()>trl;e$       AVe$                
+153 : TNS_NORULECHAIN/NS_NORULE
+153 : RESSTATE            
+153 :                     i:t=l;i:t=i;efm()>trl;e$      Ve$                 
+154 : TNS_NORULECHAIN/NS_NORULE
+154 : RESSTATE            
+154 :                     fi()>di:t=l;i:t=i;efm()>t     S$                  
+155 : S->fi()>dVeS        fi()>di:t=l;i:t=i;efm()>t     S$                  
+155 : SAVESTATE:          1
+155 :                     fi()>di:t=l;i:t=i;efm()>t     fi()>dVeS$          
+156 :                     i()>di:t=l;i:t=i;efm()>tr     i()>dVeS$           
+157 :                     ()>di:t=l;i:t=i;efm()>trl     ()>dVeS$            
+158 :                     )>di:t=l;i:t=i;efm()>trl;     )>dVeS$             
+159 :                     >di:t=l;i:t=i;efm()>trl;e     >dVeS$              
+160 :                     di:t=l;i:t=i;efm()>trl;e$     dVeS$               
+161 :                     i:t=l;i:t=i;efm()>trl;e$      VeS$                
+162 : V->iA               i:t=l;i:t=i;efm()>trl;e$      VeS$                
+162 : SAVESTATE:          2
+162 :                     i:t=l;i:t=i;efm()>trl;e$      iAeS$               
+163 :                     :t=l;i:t=i;efm()>trl;e$       AeS$                
+164 : A->:t;              :t=l;i:t=i;efm()>trl;e$       AeS$                
+164 : SAVESTATE:          3
+164 :                     :t=l;i:t=i;efm()>trl;e$       :t;eS$              
+165 :                     t=l;i:t=i;efm()>trl;e$        t;eS$               
+166 :                     =l;i:t=i;efm()>trl;e$         ;eS$                
+167 : TS_NOK/NS_NORULECHAIN
+167 : RESSTATE            
+167 :                     :t=l;i:t=i;efm()>trl;e$       AeS$                
+168 : A->:t=E;            :t=l;i:t=i;efm()>trl;e$       AeS$                
+168 : SAVESTATE:          3
+168 :                     :t=l;i:t=i;efm()>trl;e$       :t=E;eS$            
+169 :                     t=l;i:t=i;efm()>trl;e$        t=E;eS$             
+170 :                     =l;i:t=i;efm()>trl;e$         =E;eS$              
+171 :                     l;i:t=i;efm()>trl;e$          E;eS$               
+172 : E->l                l;i:t=i;efm()>trl;e$          E;eS$               
+172 : SAVESTATE:          4
+172 :                     l;i:t=i;efm()>trl;e$          l;eS$               
+173 :                     ;i:t=i;efm()>trl;e$           ;eS$                
+174 :                     i:t=i;efm()>trl;e$            eS$                 
+175 : TS_NOK/NS_NORULECHAIN
+175 : RESSTATE            
+175 :                     l;i:t=i;efm()>trl;e$          E;eS$               
+176 : E->lM               l;i:t=i;efm()>trl;e$          E;eS$               
+176 : SAVESTATE:          4
+176 :                     l;i:t=i;efm()>trl;e$          lM;eS$              
+177 :                     ;i:t=i;efm()>trl;e$           M;eS$               
+178 : TNS_NORULECHAIN/NS_NORULE
 178 : RESSTATE            
-178 :                     i:t,i:t,i:t,i:t,i:t,i:t)>     F)>tRe$             
-179 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t)>     F)>tRe$             
-179 : SAVESTATE:          17
-179 :                     i:t,i:t,i:t,i:t,i:t,i:t)>     i:t,F)>tRe$         
-180 :                     :t,i:t,i:t,i:t,i:t,i:t)>d     :t,F)>tRe$          
-181 :                     t,i:t,i:t,i:t,i:t,i:t)>de     t,F)>tRe$           
-182 :                     ,i:t,i:t,i:t,i:t,i:t)>de$     ,F)>tRe$            
-183 :                     i:t,i:t,i:t,i:t,i:t)>de$      F)>tRe$             
-184 : F->i:t              i:t,i:t,i:t,i:t,i:t)>de$      F)>tRe$             
-184 : SAVESTATE:          18
-184 :                     i:t,i:t,i:t,i:t,i:t)>de$      i:t)>tRe$           
-185 :                     :t,i:t,i:t,i:t,i:t)>de$       :t)>tRe$            
-186 :                     t,i:t,i:t,i:t,i:t)>de$        t)>tRe$             
-187 :                     ,i:t,i:t,i:t,i:t)>de$         )>tRe$              
-188 : TS_NOK/NS_NORULECHAIN
-188 : RESSTATE            
-188 :                     i:t,i:t,i:t,i:t,i:t)>de$      F)>tRe$             
-189 : F->i:t,F            i:t,i:t,i:t,i:t,i:t)>de$      F)>tRe$             
-189 : SAVESTATE:          18
-189 :                     i:t,i:t,i:t,i:t,i:t)>de$      i:t,F)>tRe$         
-190 :                     :t,i:t,i:t,i:t,i:t)>de$       :t,F)>tRe$          
-191 :                     t,i:t,i:t,i:t,i:t)>de$        t,F)>tRe$           
-192 :                     ,i:t,i:t,i:t,i:t)>de$         ,F)>tRe$            
-193 :                     i:t,i:t,i:t,i:t)>de$          F)>tRe$             
-194 : F->i:t              i:t,i:t,i:t,i:t)>de$          F)>tRe$             
-194 : SAVESTATE:          19
-194 :                     i:t,i:t,i:t,i:t)>de$          i:t)>tRe$           
-195 :                     :t,i:t,i:t,i:t)>de$           :t)>tRe$            
-196 :                     t,i:t,i:t,i:t)>de$            t)>tRe$             
-197 :                     ,i:t,i:t,i:t)>de$             )>tRe$              
-198 : TS_NOK/NS_NORULECHAIN
-198 : RESSTATE            
-198 :                     i:t,i:t,i:t,i:t)>de$          F)>tRe$             
-199 : F->i:t,F            i:t,i:t,i:t,i:t)>de$          F)>tRe$             
-199 : SAVESTATE:          19
-199 :                     i:t,i:t,i:t,i:t)>de$          i:t,F)>tRe$         
-200 :                     :t,i:t,i:t,i:t)>de$           :t,F)>tRe$          
-201 :                     t,i:t,i:t,i:t)>de$            t,F)>tRe$           
-202 :                     ,i:t,i:t,i:t)>de$             ,F)>tRe$            
-203 :                     i:t,i:t,i:t)>de$              F)>tRe$             
-204 : F->i:t              i:t,i:t,i:t)>de$              F)>tRe$             
-204 : SAVESTATE:          20
-204 :                     i:t,i:t,i:t)>de$              i:t)>tRe$           
-205 :                     :t,i:t,i:t)>de$               :t)>tRe$            
-206 :                     t,i:t,i:t)>de$                t)>tRe$             
-207 :                     ,i:t,i:t)>de$                 )>tRe$              
-208 : TS_NOK/NS_NORULECHAIN
-208 : RESSTATE            
-208 :                     i:t,i:t,i:t)>de$              F)>tRe$             
-209 : F->i:t,F            i:t,i:t,i:t)>de$              F)>tRe$             
-209 : SAVESTATE:          20
-209 :                     i:t,i:t,i:t)>de$              i:t,F)>tRe$         
-210 :                     :t,i:t,i:t)>de$               :t,F)>tRe$          
-211 :                     t,i:t,i:t)>de$                t,F)>tRe$           
-212 :                     ,i:t,i:t)>de$                 ,F)>tRe$            
-213 :                     i:t,i:t)>de$                  F)>tRe$             
-214 : F->i:t              i:t,i:t)>de$                  F)>tRe$             
-214 : SAVESTATE:          21
-214 :                     i:t,i:t)>de$                  i:t)>tRe$           
-215 :                     :t,i:t)>de$                   :t)>tRe$            
-216 :                     t,i:t)>de$                    t)>tRe$             
-217 :                     ,i:t)>de$                     )>tRe$              
-218 : TS_NOK/NS_NORULECHAIN
-218 : RESSTATE            
-218 :                     i:t,i:t)>de$                  F)>tRe$             
-219 : F->i:t,F            i:t,i:t)>de$                  F)>tRe$             
-219 : SAVESTATE:          21
-219 :                     i:t,i:t)>de$                  i:t,F)>tRe$         
-220 :                     :t,i:t)>de$                   :t,F)>tRe$          
-221 :                     t,i:t)>de$                    t,F)>tRe$           
-222 :                     ,i:t)>de$                     ,F)>tRe$            
-223 :                     i:t)>de$                      F)>tRe$             
-224 : F->i:t              i:t)>de$                      F)>tRe$             
-224 : SAVESTATE:          22
-224 :                     i:t)>de$                      i:t)>tRe$           
-225 :                     :t)>de$                       :t)>tRe$            
-226 :                     t)>de$                        t)>tRe$             
-227 :                     )>de$                         )>tRe$              
-228 :                     >de$                          >tRe$               
-229 :                     de$                           tRe$                
-230 : TS_NOK/NS_NORULECHAIN
-230 : RESSTATE            
-230 :                     i:t)>de$                      F)>tRe$             
-231 : F->i:t,F            i:t)>de$                      F)>tRe$             
-231 : SAVESTATE:          22
-231 :                     i:t)>de$                      i:t,F)>tRe$         
-232 :                     :t)>de$                       :t,F)>tRe$          
-233 :                     t)>de$                        t,F)>tRe$           
-234 :                     )>de$                         ,F)>tRe$            
-235 : TS_NOK/NS_NORULECHAIN
-235 : RESSTATE            
-235 :                     i:t)>de$                      F)>tRe$             
-236 : TNS_NORULECHAIN/NS_NORULE
-236 : RESSTATE            
-236 :                     i:t,i:t)>de$                  F)>tRe$             
-237 : TNS_NORULECHAIN/NS_NORULE
-237 : RESSTATE            
-237 :                     i:t,i:t,i:t)>de$              F)>tRe$             
-238 : TNS_NORULECHAIN/NS_NORULE
-238 : RESSTATE            
-238 :                     i:t,i:t,i:t,i:t)>de$          F)>tRe$             
-239 : TNS_NORULECHAIN/NS_NORULE
-239 : RESSTATE            
-239 :                     i:t,i:t,i:t,i:t,i:t)>de$      F)>tRe$             
-240 : TNS_NORULECHAIN/NS_NORULE
-240 : RESSTATE            
-240 :                     i:t,i:t,i:t,i:t,i:t,i:t)>     F)>tRe$             
-241 : TNS_NORULECHAIN/NS_NORULE
-241 : RESSTATE            
-241 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-242 : TNS_NORULECHAIN/NS_NORULE
-242 : RESSTATE            
-242 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-243 : TNS_NORULECHAIN/NS_NORULE
-243 : RESSTATE            
-243 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-244 : TNS_NORULECHAIN/NS_NORULE
-244 : RESSTATE            
-244 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tRe$             
-245 : TNS_NORULECHAIN/NS_NORULE
-245 : RESSTATE            
-245 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-246 : S->fi(F)>tReS       fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-246 : SAVESTATE:          12
-246 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     fi(F)>tReS$         
-247 :                     i(i:t,i:t,i:t,i:t,i:t,i:t     i(F)>tReS$          
-248 :                     (i:t,i:t,i:t,i:t,i:t,i:t,     (F)>tReS$           
-249 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-250 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-250 : SAVESTATE:          13
-250 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t)>tReS$          
-251 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t)>tReS$           
-252 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t)>tReS$            
-253 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     )>tReS$             
-254 : TS_NOK/NS_NORULECHAIN
-254 : RESSTATE            
-254 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-255 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-255 : SAVESTATE:          13
-255 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t,F)>tReS$        
-256 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t,F)>tReS$         
-257 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t,F)>tReS$          
-258 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     ,F)>tReS$           
-259 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-260 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-260 : SAVESTATE:          14
-260 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t)>tReS$          
-261 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t)>tReS$           
-262 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t)>tReS$            
-263 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     )>tReS$             
-264 : TS_NOK/NS_NORULECHAIN
-264 : RESSTATE            
-264 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-265 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-265 : SAVESTATE:          14
-265 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t,F)>tReS$        
-266 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t,F)>tReS$         
-267 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t,F)>tReS$          
-268 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     ,F)>tReS$           
-269 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-270 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-270 : SAVESTATE:          15
-270 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t)>tReS$          
-271 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t)>tReS$           
-272 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t)>tReS$            
-273 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     )>tReS$             
-274 : TS_NOK/NS_NORULECHAIN
-274 : RESSTATE            
-274 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-275 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-275 : SAVESTATE:          15
-275 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t,F)>tReS$        
-276 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t,F)>tReS$         
-277 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t,F)>tReS$          
-278 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     ,F)>tReS$           
-279 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-280 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-280 : SAVESTATE:          16
-280 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t)>tReS$          
-281 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t)>tReS$           
-282 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t)>tReS$            
-283 :                     ,i:t,i:t,i:t,i:t,i:t,i:t)     )>tReS$             
-284 : TS_NOK/NS_NORULECHAIN
-284 : RESSTATE            
-284 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-285 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-285 : SAVESTATE:          16
-285 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t,F)>tReS$        
-286 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t,F)>tReS$         
-287 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t,F)>tReS$          
-288 :                     ,i:t,i:t,i:t,i:t,i:t,i:t)     ,F)>tReS$           
-289 :                     i:t,i:t,i:t,i:t,i:t,i:t)>     F)>tReS$            
-290 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t)>     F)>tReS$            
-290 : SAVESTATE:          17
-290 :                     i:t,i:t,i:t,i:t,i:t,i:t)>     i:t)>tReS$          
-291 :                     :t,i:t,i:t,i:t,i:t,i:t)>d     :t)>tReS$           
-292 :                     t,i:t,i:t,i:t,i:t,i:t)>de     t)>tReS$            
-293 :                     ,i:t,i:t,i:t,i:t,i:t)>de$     )>tReS$             
-294 : TS_NOK/NS_NORULECHAIN
-294 : RESSTATE            
-294 :                     i:t,i:t,i:t,i:t,i:t,i:t)>     F)>tReS$            
-295 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t)>     F)>tReS$            
-295 : SAVESTATE:          17
-295 :                     i:t,i:t,i:t,i:t,i:t,i:t)>     i:t,F)>tReS$        
-296 :                     :t,i:t,i:t,i:t,i:t,i:t)>d     :t,F)>tReS$         
-297 :                     t,i:t,i:t,i:t,i:t,i:t)>de     t,F)>tReS$          
-298 :                     ,i:t,i:t,i:t,i:t,i:t)>de$     ,F)>tReS$           
-299 :                     i:t,i:t,i:t,i:t,i:t)>de$      F)>tReS$            
-300 : F->i:t              i:t,i:t,i:t,i:t,i:t)>de$      F)>tReS$            
-300 : SAVESTATE:          18
-300 :                     i:t,i:t,i:t,i:t,i:t)>de$      i:t)>tReS$          
-301 :                     :t,i:t,i:t,i:t,i:t)>de$       :t)>tReS$           
-302 :                     t,i:t,i:t,i:t,i:t)>de$        t)>tReS$            
-303 :                     ,i:t,i:t,i:t,i:t)>de$         )>tReS$             
-304 : TS_NOK/NS_NORULECHAIN
-304 : RESSTATE            
-304 :                     i:t,i:t,i:t,i:t,i:t)>de$      F)>tReS$            
-305 : F->i:t,F            i:t,i:t,i:t,i:t,i:t)>de$      F)>tReS$            
-305 : SAVESTATE:          18
-305 :                     i:t,i:t,i:t,i:t,i:t)>de$      i:t,F)>tReS$        
-306 :                     :t,i:t,i:t,i:t,i:t)>de$       :t,F)>tReS$         
-307 :                     t,i:t,i:t,i:t,i:t)>de$        t,F)>tReS$          
-308 :                     ,i:t,i:t,i:t,i:t)>de$         ,F)>tReS$           
-309 :                     i:t,i:t,i:t,i:t)>de$          F)>tReS$            
-310 : F->i:t              i:t,i:t,i:t,i:t)>de$          F)>tReS$            
-310 : SAVESTATE:          19
-310 :                     i:t,i:t,i:t,i:t)>de$          i:t)>tReS$          
-311 :                     :t,i:t,i:t,i:t)>de$           :t)>tReS$           
-312 :                     t,i:t,i:t,i:t)>de$            t)>tReS$            
-313 :                     ,i:t,i:t,i:t)>de$             )>tReS$             
-314 : TS_NOK/NS_NORULECHAIN
-314 : RESSTATE            
-314 :                     i:t,i:t,i:t,i:t)>de$          F)>tReS$            
-315 : F->i:t,F            i:t,i:t,i:t,i:t)>de$          F)>tReS$            
-315 : SAVESTATE:          19
-315 :                     i:t,i:t,i:t,i:t)>de$          i:t,F)>tReS$        
-316 :                     :t,i:t,i:t,i:t)>de$           :t,F)>tReS$         
-317 :                     t,i:t,i:t,i:t)>de$            t,F)>tReS$          
-318 :                     ,i:t,i:t,i:t)>de$             ,F)>tReS$           
-319 :                     i:t,i:t,i:t)>de$              F)>tReS$            
-320 : F->i:t              i:t,i:t,i:t)>de$              F)>tReS$            
-320 : SAVESTATE:          20
-320 :                     i:t,i:t,i:t)>de$              i:t)>tReS$          
-321 :                     :t,i:t,i:t)>de$               :t)>tReS$           
-322 :                     t,i:t,i:t)>de$                t)>tReS$            
-323 :                     ,i:t,i:t)>de$                 )>tReS$             
-324 : TS_NOK/NS_NORULECHAIN
-324 : RESSTATE            
-324 :                     i:t,i:t,i:t)>de$              F)>tReS$            
-325 : F->i:t,F            i:t,i:t,i:t)>de$              F)>tReS$            
-325 : SAVESTATE:          20
-325 :                     i:t,i:t,i:t)>de$              i:t,F)>tReS$        
-326 :                     :t,i:t,i:t)>de$               :t,F)>tReS$         
-327 :                     t,i:t,i:t)>de$                t,F)>tReS$          
-328 :                     ,i:t,i:t)>de$                 ,F)>tReS$           
-329 :                     i:t,i:t)>de$                  F)>tReS$            
-330 : F->i:t              i:t,i:t)>de$                  F)>tReS$            
-330 : SAVESTATE:          21
-330 :                     i:t,i:t)>de$                  i:t)>tReS$          
-331 :                     :t,i:t)>de$                   :t)>tReS$           
-332 :                     t,i:t)>de$                    t)>tReS$            
-333 :                     ,i:t)>de$                     )>tReS$             
-334 : TS_NOK/NS_NORULECHAIN
-334 : RESSTATE            
-334 :                     i:t,i:t)>de$                  F)>tReS$            
-335 : F->i:t,F            i:t,i:t)>de$                  F)>tReS$            
-335 : SAVESTATE:          21
-335 :                     i:t,i:t)>de$                  i:t,F)>tReS$        
-336 :                     :t,i:t)>de$                   :t,F)>tReS$         
-337 :                     t,i:t)>de$                    t,F)>tReS$          
-338 :                     ,i:t)>de$                     ,F)>tReS$           
-339 :                     i:t)>de$                      F)>tReS$            
-340 : F->i:t              i:t)>de$                      F)>tReS$            
-340 : SAVESTATE:          22
-340 :                     i:t)>de$                      i:t)>tReS$          
-341 :                     :t)>de$                       :t)>tReS$           
-342 :                     t)>de$                        t)>tReS$            
-343 :                     )>de$                         )>tReS$             
-344 :                     >de$                          >tReS$              
-345 :                     de$                           tReS$               
-346 : TS_NOK/NS_NORULECHAIN
-346 : RESSTATE            
-346 :                     i:t)>de$                      F)>tReS$            
-347 : F->i:t,F            i:t)>de$                      F)>tReS$            
-347 : SAVESTATE:          22
-347 :                     i:t)>de$                      i:t,F)>tReS$        
-348 :                     :t)>de$                       :t,F)>tReS$         
-349 :                     t)>de$                        t,F)>tReS$          
-350 :                     )>de$                         ,F)>tReS$           
-351 : TS_NOK/NS_NORULECHAIN
-351 : RESSTATE            
-351 :                     i:t)>de$                      F)>tReS$            
-352 : TNS_NORULECHAIN/NS_NORULE
-352 : RESSTATE            
-352 :                     i:t,i:t)>de$                  F)>tReS$            
-353 : TNS_NORULECHAIN/NS_NORULE
-353 : RESSTATE            
-353 :                     i:t,i:t,i:t)>de$              F)>tReS$            
-354 : TNS_NORULECHAIN/NS_NORULE
-354 : RESSTATE            
-354 :                     i:t,i:t,i:t,i:t)>de$          F)>tReS$            
-355 : TNS_NORULECHAIN/NS_NORULE
-355 : RESSTATE            
-355 :                     i:t,i:t,i:t,i:t,i:t)>de$      F)>tReS$            
-356 : TNS_NORULECHAIN/NS_NORULE
-356 : RESSTATE            
-356 :                     i:t,i:t,i:t,i:t,i:t,i:t)>     F)>tReS$            
-357 : TNS_NORULECHAIN/NS_NORULE
-357 : RESSTATE            
-357 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-358 : TNS_NORULECHAIN/NS_NORULE
-358 : RESSTATE            
-358 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-359 : TNS_NORULECHAIN/NS_NORULE
-359 : RESSTATE            
-359 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-360 : TNS_NORULECHAIN/NS_NORULE
-360 : RESSTATE            
-360 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>tReS$            
-361 : TNS_NORULECHAIN/NS_NORULE
-361 : RESSTATE            
-361 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-362 : S->fi()>de          fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-362 : SAVESTATE:          12
-362 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     fi()>de$            
-363 :                     i(i:t,i:t,i:t,i:t,i:t,i:t     i()>de$             
-364 :                     (i:t,i:t,i:t,i:t,i:t,i:t,     ()>de$              
-365 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     )>de$               
-366 : TS_NOK/NS_NORULECHAIN
-366 : RESSTATE            
-366 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-367 : S->fi()>deS         fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-367 : SAVESTATE:          12
-367 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     fi()>deS$           
-368 :                     i(i:t,i:t,i:t,i:t,i:t,i:t     i()>deS$            
-369 :                     (i:t,i:t,i:t,i:t,i:t,i:t,     ()>deS$             
-370 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     )>deS$              
-371 : TS_NOK/NS_NORULECHAIN
-371 : RESSTATE            
-371 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-372 : S->fi()>dVe         fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-372 : SAVESTATE:          12
-372 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     fi()>dVe$           
-373 :                     i(i:t,i:t,i:t,i:t,i:t,i:t     i()>dVe$            
-374 :                     (i:t,i:t,i:t,i:t,i:t,i:t,     ()>dVe$             
-375 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     )>dVe$              
-376 : TS_NOK/NS_NORULECHAIN
-376 : RESSTATE            
-376 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-377 : S->fi()>dVeS        fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-377 : SAVESTATE:          12
-377 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     fi()>dVeS$          
-378 :                     i(i:t,i:t,i:t,i:t,i:t,i:t     i()>dVeS$           
-379 :                     (i:t,i:t,i:t,i:t,i:t,i:t,     ()>dVeS$            
-380 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     )>dVeS$             
-381 : TS_NOK/NS_NORULECHAIN
-381 : RESSTATE            
-381 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-382 : S->fi(F)>de         fi(i:t,i:t,i:t,i:t,i:t,i:     S$                  
-382 : SAVESTATE:          12
-382 :                     fi(i:t,i:t,i:t,i:t,i:t,i:     fi(F)>de$           
-383 :                     i(i:t,i:t,i:t,i:t,i:t,i:t     i(F)>de$            
-384 :                     (i:t,i:t,i:t,i:t,i:t,i:t,     (F)>de$             
-385 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-386 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-386 : SAVESTATE:          13
-386 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t)>de$            
-387 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t)>de$             
-388 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t)>de$              
-389 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     )>de$               
-390 : TS_NOK/NS_NORULECHAIN
-390 : RESSTATE            
-390 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-391 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-391 : SAVESTATE:          13
-391 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t,F)>de$          
-392 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t,F)>de$           
-393 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t,F)>de$            
-394 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     ,F)>de$             
-395 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-396 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-396 : SAVESTATE:          14
-396 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t)>de$            
-397 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t)>de$             
-398 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t)>de$              
-399 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     )>de$               
-400 : TS_NOK/NS_NORULECHAIN
-400 : RESSTATE            
-400 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-401 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-401 : SAVESTATE:          14
-401 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t,F)>de$          
-402 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t,F)>de$           
-403 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t,F)>de$            
-404 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     ,F)>de$             
-405 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-406 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-406 : SAVESTATE:          15
-406 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t)>de$            
-407 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t)>de$             
-408 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t)>de$              
-409 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     )>de$               
-410 : TS_NOK/NS_NORULECHAIN
-410 : RESSTATE            
-410 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-411 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-411 : SAVESTATE:          15
-411 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t,F)>de$          
-412 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t,F)>de$           
-413 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t,F)>de$            
-414 :                     ,i:t,i:t,i:t,i:t,i:t,i:t,     ,F)>de$             
-415 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-416 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-416 : SAVESTATE:          16
-416 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t)>de$            
-417 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t)>de$             
-418 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t)>de$              
-419 :                     ,i:t,i:t,i:t,i:t,i:t,i:t)     )>de$               
-420 : TS_NOK/NS_NORULECHAIN
-420 : RESSTATE            
-420 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-421 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t,i     F)>de$              
-421 : SAVESTATE:          16
-421 :                     i:t,i:t,i:t,i:t,i:t,i:t,i     i:t,F)>de$          
-422 :                     :t,i:t,i:t,i:t,i:t,i:t,i:     :t,F)>de$           
-423 :                     t,i:t,i:t,i:t,i:t,i:t,i:t     t,F)>de$            
-424 :                     ,i:t,i:t,i:t,i:t,i:t,i:t)     ,F)>de$             
-425 :                     i:t,i:t,i:t,i:t,i:t,i:t)>     F)>de$              
-426 : F->i:t              i:t,i:t,i:t,i:t,i:t,i:t)>     F)>de$              
-426 : SAVESTATE:          17
-426 :                     i:t,i:t,i:t,i:t,i:t,i:t)>     i:t)>de$            
-427 :                     :t,i:t,i:t,i:t,i:t,i:t)>d     :t)>de$             
-428 :                     t,i:t,i:t,i:t,i:t,i:t)>de     t)>de$              
-429 :                     ,i:t,i:t,i:t,i:t,i:t)>de$     )>de$               
-430 : TS_NOK/NS_NORULECHAIN
-430 : RESSTATE            
-430 :                     i:t,i:t,i:t,i:t,i:t,i:t)>     F)>de$              
-431 : F->i:t,F            i:t,i:t,i:t,i:t,i:t,i:t)>     F)>de$              
-431 : SAVESTATE:          17
-431 :                     i:t,i:t,i:t,i:t,i:t,i:t)>     i:t,F)>de$          
-432 :                     :t,i:t,i:t,i:t,i:t,i:t)>d     :t,F)>de$           
-433 :                     t,i:t,i:t,i:t,i:t,i:t)>de     t,F)>de$            
-434 :                     ,i:t,i:t,i:t,i:t,i:t)>de$     ,F)>de$             
-435 :                     i:t,i:t,i:t,i:t,i:t)>de$      F)>de$              
-436 : F->i:t              i:t,i:t,i:t,i:t,i:t)>de$      F)>de$              
-436 : SAVESTATE:          18
-436 :                     i:t,i:t,i:t,i:t,i:t)>de$      i:t)>de$            
-437 :                     :t,i:t,i:t,i:t,i:t)>de$       :t)>de$             
-438 :                     t,i:t,i:t,i:t,i:t)>de$        t)>de$              
-439 :                     ,i:t,i:t,i:t,i:t)>de$         )>de$               
-440 : TS_NOK/NS_NORULECHAIN
-440 : RESSTATE            
-440 :                     i:t,i:t,i:t,i:t,i:t)>de$      F)>de$              
-441 : F->i:t,F            i:t,i:t,i:t,i:t,i:t)>de$      F)>de$              
-441 : SAVESTATE:          18
-441 :                     i:t,i:t,i:t,i:t,i:t)>de$      i:t,F)>de$          
-442 :                     :t,i:t,i:t,i:t,i:t)>de$       :t,F)>de$           
-443 :                     t,i:t,i:t,i:t,i:t)>de$        t,F)>de$            
-444 :                     ,i:t,i:t,i:t,i:t)>de$         ,F)>de$             
-445 :                     i:t,i:t,i:t,i:t)>de$          F)>de$              
-446 : F->i:t              i:t,i:t,i:t,i:t)>de$          F)>de$              
-446 : SAVESTATE:          19
-446 :                     i:t,i:t,i:t,i:t)>de$          i:t)>de$            
-447 :                     :t,i:t,i:t,i:t)>de$           :t)>de$             
-448 :                     t,i:t,i:t,i:t)>de$            t)>de$              
-449 :                     ,i:t,i:t,i:t)>de$             )>de$               
-450 : TS_NOK/NS_NORULECHAIN
-450 : RESSTATE            
-450 :                     i:t,i:t,i:t,i:t)>de$          F)>de$              
-451 : F->i:t,F            i:t,i:t,i:t,i:t)>de$          F)>de$              
-451 : SAVESTATE:          19
-451 :                     i:t,i:t,i:t,i:t)>de$          i:t,F)>de$          
-452 :                     :t,i:t,i:t,i:t)>de$           :t,F)>de$           
-453 :                     t,i:t,i:t,i:t)>de$            t,F)>de$            
-454 :                     ,i:t,i:t,i:t)>de$             ,F)>de$             
-455 :                     i:t,i:t,i:t)>de$              F)>de$              
-456 : F->i:t              i:t,i:t,i:t)>de$              F)>de$              
-456 : SAVESTATE:          20
-456 :                     i:t,i:t,i:t)>de$              i:t)>de$            
-457 :                     :t,i:t,i:t)>de$               :t)>de$             
-458 :                     t,i:t,i:t)>de$                t)>de$              
-459 :                     ,i:t,i:t)>de$                 )>de$               
-460 : TS_NOK/NS_NORULECHAIN
-460 : RESSTATE            
-460 :                     i:t,i:t,i:t)>de$              F)>de$              
-461 : F->i:t,F            i:t,i:t,i:t)>de$              F)>de$              
-461 : SAVESTATE:          20
-461 :                     i:t,i:t,i:t)>de$              i:t,F)>de$          
-462 :                     :t,i:t,i:t)>de$               :t,F)>de$           
-463 :                     t,i:t,i:t)>de$                t,F)>de$            
-464 :                     ,i:t,i:t)>de$                 ,F)>de$             
-465 :                     i:t,i:t)>de$                  F)>de$              
-466 : F->i:t              i:t,i:t)>de$                  F)>de$              
-466 : SAVESTATE:          21
-466 :                     i:t,i:t)>de$                  i:t)>de$            
-467 :                     :t,i:t)>de$                   :t)>de$             
-468 :                     t,i:t)>de$                    t)>de$              
-469 :                     ,i:t)>de$                     )>de$               
-470 : TS_NOK/NS_NORULECHAIN
-470 : RESSTATE            
-470 :                     i:t,i:t)>de$                  F)>de$              
-471 : F->i:t,F            i:t,i:t)>de$                  F)>de$              
-471 : SAVESTATE:          21
-471 :                     i:t,i:t)>de$                  i:t,F)>de$          
-472 :                     :t,i:t)>de$                   :t,F)>de$           
-473 :                     t,i:t)>de$                    t,F)>de$            
-474 :                     ,i:t)>de$                     ,F)>de$             
-475 :                     i:t)>de$                      F)>de$              
-476 : F->i:t              i:t)>de$                      F)>de$              
-476 : SAVESTATE:          22
-476 :                     i:t)>de$                      i:t)>de$            
-477 :                     :t)>de$                       :t)>de$             
-478 :                     t)>de$                        t)>de$              
-479 :                     )>de$                         )>de$               
-480 :                     >de$                          >de$                
-481 :                     de$                           de$                 
-482 :                     e$                            e$                  
-483 :                     $                             $                   
-484 :                                                                       
-485 : LENTA_END           
-486 : ------>LENTA_END    
+178 :                     l;i:t=i;efm()>trl;e$          E;eS$               
+179 : TNS_NORULECHAIN/NS_NORULE
+179 : RESSTATE            
+179 :                     :t=l;i:t=i;efm()>trl;e$       AeS$                
+180 : TNS_NORULECHAIN/NS_NORULE
+180 : RESSTATE            
+180 :                     i:t=l;i:t=i;efm()>trl;e$      VeS$                
+181 : V->iAV              i:t=l;i:t=i;efm()>trl;e$      VeS$                
+181 : SAVESTATE:          2
+181 :                     i:t=l;i:t=i;efm()>trl;e$      iAVeS$              
+182 :                     :t=l;i:t=i;efm()>trl;e$       AVeS$               
+183 : A->:t;              :t=l;i:t=i;efm()>trl;e$       AVeS$               
+183 : SAVESTATE:          3
+183 :                     :t=l;i:t=i;efm()>trl;e$       :t;VeS$             
+184 :                     t=l;i:t=i;efm()>trl;e$        t;VeS$              
+185 :                     =l;i:t=i;efm()>trl;e$         ;VeS$               
+186 : TS_NOK/NS_NORULECHAIN
+186 : RESSTATE            
+186 :                     :t=l;i:t=i;efm()>trl;e$       AVeS$               
+187 : A->:t=E;            :t=l;i:t=i;efm()>trl;e$       AVeS$               
+187 : SAVESTATE:          3
+187 :                     :t=l;i:t=i;efm()>trl;e$       :t=E;VeS$           
+188 :                     t=l;i:t=i;efm()>trl;e$        t=E;VeS$            
+189 :                     =l;i:t=i;efm()>trl;e$         =E;VeS$             
+190 :                     l;i:t=i;efm()>trl;e$          E;VeS$              
+191 : E->l                l;i:t=i;efm()>trl;e$          E;VeS$              
+191 : SAVESTATE:          4
+191 :                     l;i:t=i;efm()>trl;e$          l;VeS$              
+192 :                     ;i:t=i;efm()>trl;e$           ;VeS$               
+193 :                     i:t=i;efm()>trl;e$            VeS$                
+194 : V->iA               i:t=i;efm()>trl;e$            VeS$                
+194 : SAVESTATE:          5
+194 :                     i:t=i;efm()>trl;e$            iAeS$               
+195 :                     :t=i;efm()>trl;e$             AeS$                
+196 : A->:t;              :t=i;efm()>trl;e$             AeS$                
+196 : SAVESTATE:          6
+196 :                     :t=i;efm()>trl;e$             :t;eS$              
+197 :                     t=i;efm()>trl;e$              t;eS$               
+198 :                     =i;efm()>trl;e$               ;eS$                
+199 : TS_NOK/NS_NORULECHAIN
+199 : RESSTATE            
+199 :                     :t=i;efm()>trl;e$             AeS$                
+200 : A->:t=E;            :t=i;efm()>trl;e$             AeS$                
+200 : SAVESTATE:          6
+200 :                     :t=i;efm()>trl;e$             :t=E;eS$            
+201 :                     t=i;efm()>trl;e$              t=E;eS$             
+202 :                     =i;efm()>trl;e$               =E;eS$              
+203 :                     i;efm()>trl;e$                E;eS$               
+204 : E->i                i;efm()>trl;e$                E;eS$               
+204 : SAVESTATE:          7
+204 :                     i;efm()>trl;e$                i;eS$               
+205 :                     ;efm()>trl;e$                 ;eS$                
+206 :                     efm()>trl;e$                  eS$                 
+207 :                     fm()>trl;e$                   S$                  
+208 : S->fm()>tRe         fm()>trl;e$                   S$                  
+208 : SAVESTATE:          8
+208 :                     fm()>trl;e$                   fm()>tRe$           
+209 :                     m()>trl;e$                    m()>tRe$            
+210 :                     ()>trl;e$                     ()>tRe$             
+211 :                     )>trl;e$                      )>tRe$              
+212 :                     >trl;e$                       >tRe$               
+213 :                     trl;e$                        tRe$                
+214 :                     rl;e$                         Re$                 
+215 : R->rE;              rl;e$                         Re$                 
+215 : SAVESTATE:          9
+215 :                     rl;e$                         rE;e$               
+216 :                     l;e$                          E;e$                
+217 : E->l                l;e$                          E;e$                
+217 : SAVESTATE:          10
+217 :                     l;e$                          l;e$                
+218 :                     ;e$                           ;e$                 
+219 :                     e$                            e$                  
+220 :                     $                             $                   
+221 :                                                                       
+222 : LENTA_END           
+223 : ------>LENTA_END    
 ------------------------------------------------------------------------------------------
-0   : всего строк 9, синтаксический анализ выполнен без ошибок
+0   : всего строк 8, синтаксический анализ выполнен без ошибок

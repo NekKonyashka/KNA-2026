@@ -346,16 +346,16 @@ namespace LEX {
 		FST::NODE()
 	);
 
-	FST::FST typeDecNumber((char*)"", 2,
+	// Десятичный литерал (п. 1.8, таблица 1.5): 0 либо цифры, не начинающиеся с нуля.
+	// Состояние 0 - первая цифра, 1 - остальные цифры, 2 - конец (допускающее).
+	FST::FST typeDecNumber((char*)"", 3,
 		FST::NODE(19,
-			FST::RELATION('1', 0), FST::RELATION('2', 0),
-			FST::RELATION('3', 0), FST::RELATION('4', 0), FST::RELATION('5', 0),
-			FST::RELATION('6', 0), FST::RELATION('7', 0), FST::RELATION('8', 0),
-			FST::RELATION('9', 0),
-			FST::RELATION('0', 1), FST::RELATION('1', 1), FST::RELATION('2', 1),
-			FST::RELATION('3', 1), FST::RELATION('4', 1), FST::RELATION('5', 1),
-			FST::RELATION('6', 1), FST::RELATION('7', 1), FST::RELATION('8', 1),
-			FST::RELATION('9', 1)),
+			FST::RELATION('0', 2),
+			FST::RELATION('1', 1), FST::RELATION('2', 1), FST::RELATION('3', 1), FST::RELATION('4', 1), FST::RELATION('5', 1), FST::RELATION('6', 1), FST::RELATION('7', 1), FST::RELATION('8', 1), FST::RELATION('9', 1),
+			FST::RELATION('1', 2), FST::RELATION('2', 2), FST::RELATION('3', 2), FST::RELATION('4', 2), FST::RELATION('5', 2), FST::RELATION('6', 2), FST::RELATION('7', 2), FST::RELATION('8', 2), FST::RELATION('9', 2)),
+		FST::NODE(20,
+			FST::RELATION('0', 1), FST::RELATION('1', 1), FST::RELATION('2', 1), FST::RELATION('3', 1), FST::RELATION('4', 1), FST::RELATION('5', 1), FST::RELATION('6', 1), FST::RELATION('7', 1), FST::RELATION('8', 1), FST::RELATION('9', 1),
+			FST::RELATION('0', 2), FST::RELATION('1', 2), FST::RELATION('2', 2), FST::RELATION('3', 2), FST::RELATION('4', 2), FST::RELATION('5', 2), FST::RELATION('6', 2), FST::RELATION('7', 2), FST::RELATION('8', 2), FST::RELATION('9', 2)),
 		FST::NODE());
 
 	FST::FST typeBinNumber((char*)"", 3,
@@ -393,16 +393,43 @@ namespace LEX {
 	}
 
 
+	// Поиск видимой записи по стеку областей, от внутренней к глобальной: block == true - ищется блок,
+	// иначе переменная, параметр или счётчик. Блоки лежат в глобальной области, переменные - в области своего
+	// блока, поэтому переменная может носить то же имя, что и блок (п. 1.15 спецификации).
+	static int FindVisibleKind(IT::IdTable& it, const std::string& name, bool block) {
+		for (int s = (int)scopes.size() - 1; s >= 0; --s) {
+			int idx = IT::IsId(it, name, scopes[s]);
+			if (idx != TI_NULLIDX && (it.table[idx].idtype == IT::F) == block) {
+				return idx;
+			}
+		}
+		return TI_NULLIDX;
+	}
+
 	int AddIDtoTable(IT::IdTable& it, LT::LexTable& lt, int ind, std::vector<In::WORD>& words) {
 		std::string name = words[ind].str;
 		LT::Entry prev = (lt.size > 0) ? LT::GetEntry(lt, lt.size - 1) : LT::Entry{};
+
+		// Вид вхождения определяется по соседним словам: после fn - определение блока; перед ':' или после as -
+		// объявление переменной, параметра или счётчика; перед '(' - вызов; иначе - использование значения.
+		bool call = ind + 1 < (int)words.size() && words[ind + 1].str == "(";
+		bool decl = prev.lexema == LEX_AS || (ind + 1 < (int)words.size() && words[ind + 1].str == ":");
 
 		int idx;
 		if (prev.lexema == LEX_FUNCTION) {
 			idx = IT::IsId(it, name, "");
 		}
+		else if (decl) {
+			idx = FindVisibleKind(it, name, false);            // блок с таким именем объявлению не мешает
+		}
+		else if (call) {
+			idx = FindVisibleKind(it, name, true);             // вызов: сначала блок
+			if (idx == TI_NULLIDX) {
+				idx = FindVisibleKind(it, name, false);        // блока нет, но есть переменная: ошибка 325
+			}
+		}
 		else {
-			idx = IT::FindVisible(it, scopes, name);
+			idx = FindVisibleKind(it, name, false);            // значение: имя блока без скобок переменной не считается
 		}
 
 		if (idx == TI_NULLIDX) {
@@ -493,7 +520,7 @@ namespace LEX {
 		{
 			if (Check(words[i].str, typeNumber))
 			{
-				LT::Entry ent = { LEX_NUMBER, words[i].line, LT_TI_NULLIDX, (char)IT::NUM };      
+				LT::Entry ent = { LEX_NUMBER, words[i].line, LT_TI_NULLIDX, (char)IT::NUM };      // в op - тип, нужен для преобразования тип(E)
 				LT::Add(lextable, ent);
 				SetType(idtable, lextable, i, words);
 			}
@@ -586,7 +613,7 @@ namespace LEX {
 				unsigned int idx = IT::IsId(idtable, words[i].str, "");
 				if (idx == TI_NULLIDX) {
 					IT::Entry it_ent = { lextable.size, words[i].str, IT::IDDATATYPE::TXT, IT::IDTYPE::L, "" };
-					std::string text = words[i].str.substr(1, words[i].str.size() - 2);                  
+					std::string text = words[i].str.substr(1, words[i].str.size() - 2);      //            
 					it_ent.value.vstr.len = (unsigned char)text.size();
 					text.copy(it_ent.value.vstr.str, text.size());
 					it_ent.value.vstr.str[text.size()] = '\0';

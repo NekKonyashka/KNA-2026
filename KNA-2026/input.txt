@@ -1,9 +1,1 @@
-fn main()->number
-x :text = '5';
-y : smallnumber;
-y := x;
-ret 0;
-end
 
-fn f1(x:number,x1:number,x2:number,x3:number,x4:number,x5:number,x6:number,x7:number,x8:number,x9:number)->void
-end
