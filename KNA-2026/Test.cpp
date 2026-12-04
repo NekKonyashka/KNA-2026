@@ -38,12 +38,12 @@ namespace TEST {
 			IT::IdTable idtab = { 0, 0, nullptr };
 			try {
 				std::wstring path = file.wstring();
-				In::getin(&path[0], words);
+				In::IN in = In::getin(&path[0]);                         
 				Log::LOG log = Log::getlog((wchar_t*)L"../../tests.txt");
 				lextab = LT::Create(LT_MAXSIZE - 1);
 				idtab = IT::Create(TI_MAXSIZE - 1);
 				IT::AddLibrary(idtab);
-				LEX::lexer lex = LEX::LexAnaliz(lextab, idtab, words);
+				LEX::lexer lex = LEX::LexAnaliz(lextab, idtab, in.words);
 				Log::LOG trace = Log::getextra(log, (wchar_t*)L".trace");
 				MFST::Mfst mfst = MFST::Mfst(lex, GRB::getGreibach());
 				bool parsed = mfst.start(trace);
@@ -55,6 +55,7 @@ namespace TEST {
 					SEM::CollectSignatures(lextab, idtab, diag);
 					SEM::CheckRepeated(lextab, idtab, diag);
 					SEM::CheckUsage(lextab, idtab, diag);
+					SEM::CheckRecursion(lextab, idtab, diag);
 
 					bool polished = POLISH::CheckExpressions(lextab, idtab);
 					if (polished) {

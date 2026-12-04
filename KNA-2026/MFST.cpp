@@ -136,20 +136,64 @@ namespace MFST
         return buf;
     }
 
+    // Код, строка и позиция n-й диагностики. Код берётся из правила, на котором автомат остановился, но R, V и N
+    // не находят цепочку на любой лексеме, с которой не может начаться инструкция. Сообщения «функция должна
+    // завершаться ret» (R) и «ошибка в теле процедуры» (V) верны, только если вместо инструкции встретился end
+    // (или конец текста); на любой другой лексеме это ошибочный оператор (601).
+    static void DiagInfo(Mfst& m, short n, int& id, int& line, int& col)
+    {
+        int lpos = m.diagnosis[n].lenta_position;
+        GRB::Rule rule = m.grebach.getRule(m.diagnosis[n].nrule);
+        id = rule.iderror;
+        GRBALPHABET cur = m.lenta[lpos];
+        if ((rule.nn == NS('R') || rule.nn == NS('V') || rule.nn == NS('N')) &&
+            cur != TS('e') && cur != m.grebach.stbottomT)
+        {
+            id = 601;
+        }
+        if (lpos >= m.lex.lextable.size)                // позиция на '$' -> берём последнюю лексему
+            lpos = m.lex.lextable.size - 1;
+        line = m.lex.lextable.table[lpos].sn;
+        col = m.lex.lextable.table[lpos].col;
+    }
+
+    // n-я диагностика, которую нужно показать; false - ячейки нет или показывать её не нужно:
+    // выводятся только самые глубокие диагностики (одна позиция ленты) и без повторов; правило S не показывается,
+    // если на той же позиции есть более конкретное правило (S ошибается на каждой неподошедшей цепочке и только шумит)
+    bool Mfst::getdiagnosiserror(short n, Error::ERROR& err)
+    {
+        if (n < 0 || n >= MFST_DIAGN_NUMBER || diagnosis[n].lenta_position < 0 || diagnosis[n].nrule < 0)
+            return false;
+        if (diagnosis[n].lenta_position != diagnosis[0].lenta_position)
+            return false;
+        if (grebach.getRule(diagnosis[n].nrule).nn == NS('S'))
+        {
+            for (short j = 0; j < MFST_DIAGN_NUMBER; j++)
+                if (j != n && diagnosis[j].nrule >= 0 && diagnosis[j].lenta_position == diagnosis[0].lenta_position &&
+                    grebach.getRule(diagnosis[j].nrule).nn != NS('S'))
+                    return false;
+        }
+        int id, line, col;
+        DiagInfo(*this, n, id, line, col);
+        for (short j = 0; j < n; j++)                   // повтор уже показанной диагностики
+        {
+            if (diagnosis[j].lenta_position != diagnosis[0].lenta_position || diagnosis[j].nrule < 0) continue;
+            int id2, line2, col2;
+            DiagInfo(*this, j, id2, line2, col2);
+            if (id2 == id && line2 == line) return false;
+        }
+        err = Error::geterrorin(id, line, col);
+        return true;
+    }
+
     // n-ая строка диагностики; если её нет, возвращается пустая строка
     char* Mfst::getDiagnosis(short n, char* buf)
     {
         char* rc = (char*)"";
-        int errid = 0;
-        int lpos = -1;
-        if (n < MFST_DIAGN_NUMBER && (lpos = diagnosis[n].lenta_position) >= 0 && diagnosis[n].nrule >= 0)
+        Error::ERROR err;
+        if (getdiagnosiserror(n, err))
         {
-            if (lpos >= lex.lextable.size)              // позиция на '$' -> берём последнюю лексему
-                lpos = lex.lextable.size - 1;
-            errid = grebach.getRule(diagnosis[n].nrule).iderror;
-            Error::ERROR err = Error::geterror(errid);
-            sprintf_s(buf, MFST_DIAGN_MAXSIZE, "%d: строка %d, %s",
-                err.id, lex.lextable.table[lpos].sn, err.messages);
+            sprintf_s(buf, MFST_DIAGN_MAXSIZE, "%d: строка %d, %s", err.id, err.inext.line, err.messages);
             rc = buf;
         }
         return rc;
@@ -273,7 +317,6 @@ namespace MFST
                 if (*getDiagnosis(i, buf))
                 {
                     (*trace) << getDiagnosis(i, buf) << std::endl;
-                    std::cout << getDiagnosis(i, buf) << std::endl;    // ошибки разбора видны и на консоли
                 }
             break;
         case NS_NORULECHAIN: MFST_TRACE4("------>NS_NORULENORULECHAIN") break;

@@ -613,7 +613,7 @@ namespace LEX {
 				unsigned int idx = IT::IsId(idtable, words[i].str, "");
 				if (idx == TI_NULLIDX) {
 					IT::Entry it_ent = { lextable.size, words[i].str, IT::IDDATATYPE::TXT, IT::IDTYPE::L, "" };
-					std::string text = words[i].str.substr(1, words[i].str.size() - 2);      //            
+					std::string text = words[i].str.substr(1, words[i].str.size() - 2);                 
 					it_ent.value.vstr.len = (unsigned char)text.size();
 					text.copy(it_ent.value.vstr.str, text.size());
 					it_ent.value.vstr.str[text.size()] = '\0';

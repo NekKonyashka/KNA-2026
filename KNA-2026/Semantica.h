@@ -12,14 +12,14 @@ namespace SEM {
 	};
 
 
-	void CollectSignatures(LT::LexTable& lt, IT::IdTable& it, Diagnostics& d);	// сигнатуры блоков, main
-	void CheckRepeated(LT::LexTable& lt, IT::IdTable& it, Diagnostics& d);		// дубли в таблице идентификаторов
-	void CheckUsage(LT::LexTable& lt, IT::IdTable& it, Diagnostics& d);			// использование до объ€влени€, повторное объ€вление
+	void CollectSignatures(LT::LexTable& lt, IT::IdTable& it, Diagnostics& d);	
+	void CheckRepeated(LT::LexTable& lt, IT::IdTable& it, Diagnostics& d);		
+	void CheckUsage(LT::LexTable& lt, IT::IdTable& it, Diagnostics& d);		
+	void CheckRecursion(LT::LexTable& lt, IT::IdTable& it, Diagnostics& d);
 
-
-	void CheckLeftOperands(LT::LexTable& lt, IT::IdTable& it, Diagnostics& d);	// цель := и capture
-	void CheckTypes(LT::LexTable& lt, IT::IdTable& it, Diagnostics& d);			// типы выражений, константы, ret, число повторений
-	void CheckWarnings(LT::LexTable& lt, IT::IdTable& it, Diagnostics& d);		// 800, 801
+	void CheckLeftOperands(LT::LexTable& lt, IT::IdTable& it, Diagnostics& d);	
+	void CheckTypes(LT::LexTable& lt, IT::IdTable& it, Diagnostics& d);			
+	void CheckWarnings(LT::LexTable& lt, IT::IdTable& it, Diagnostics& d);		
 
 	void Finish(Diagnostics& d);
 }

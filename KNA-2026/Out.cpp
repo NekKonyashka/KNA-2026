@@ -6,7 +6,7 @@ namespace Out {
 
 		if (!fs->is_open()) {
 			delete fs;
-			ERROR_THROW(113);
+			ERROR_THROW(700);
 		}
 
 		OUT out;

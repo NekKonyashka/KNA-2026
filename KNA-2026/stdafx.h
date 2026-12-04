@@ -17,4 +17,5 @@
 #include <string>
 #include "Polish.h"
 #include "Semantica.h"
+#include "Generator.h"
 #include "Test.h"

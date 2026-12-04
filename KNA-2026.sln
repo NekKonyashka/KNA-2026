@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37806.7 d17.14
+VisualStudioVersion = 17.14.37806.7
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "KNA-2026", "KNA-2026\KNA-2026.vcxproj", "{A2BB5869-7410-49D1-90E7-4E3BE60B82CB}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "KNALib", "KNALib\KNALib.vcxproj", "{8AF7E7B7-06FB-49C2-A361-75574F2842DC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,14 @@ Global
 		{A2BB5869-7410-49D1-90E7-4E3BE60B82CB}.Release|x64.Build.0 = Release|x64
 		{A2BB5869-7410-49D1-90E7-4E3BE60B82CB}.Release|x86.ActiveCfg = Release|Win32
 		{A2BB5869-7410-49D1-90E7-4E3BE60B82CB}.Release|x86.Build.0 = Release|Win32
+		{8AF7E7B7-06FB-49C2-A361-75574F2842DC}.Debug|x64.ActiveCfg = Debug|x64
+		{8AF7E7B7-06FB-49C2-A361-75574F2842DC}.Debug|x64.Build.0 = Debug|x64
+		{8AF7E7B7-06FB-49C2-A361-75574F2842DC}.Debug|x86.ActiveCfg = Debug|Win32
+		{8AF7E7B7-06FB-49C2-A361-75574F2842DC}.Debug|x86.Build.0 = Debug|Win32
+		{8AF7E7B7-06FB-49C2-A361-75574F2842DC}.Release|x64.ActiveCfg = Release|x64
+		{8AF7E7B7-06FB-49C2-A361-75574F2842DC}.Release|x64.Build.0 = Release|x64
+		{8AF7E7B7-06FB-49C2-A361-75574F2842DC}.Release|x86.ActiveCfg = Release|Win32
+		{8AF7E7B7-06FB-49C2-A361-75574F2842DC}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

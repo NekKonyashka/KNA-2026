@@ -5,9 +5,8 @@
 #include <vector>
 
 namespace In {
-	IN getin(wchar_t infile[], std::vector<WORD>& words) {
+	IN getin(wchar_t infile[]) {
 		std::ifstream file(infile, std::ios::binary);
-		words.clear();
 		if (!file.is_open()) {
 			ERROR_THROW(110);
 		}
@@ -16,16 +15,15 @@ namespace In {
 
 		in.size = file.seekg(0, file.end).tellg();
 
-		char* buff = new char[in.size];
+		char* buff = new char[in.size + 1];
 		std::string temp = "";
-		unsigned char* result = new unsigned char[IN_MAX_LEN_TEXT];
 
 		file.seekg(0L, file.beg);
 
 		file.read(buff, in.size);
+		buff[in.size] = '\0';
 
-		char* t = new char[16];
-		int InPosText = 0, lineStart = 0, wordCol = 0;  
+		int lineStart = 0, wordCol = 0;
 
 		for (int i = 0; i < in.size; ++i)
 		{
@@ -35,11 +33,19 @@ namespace In {
 				ERROR_THROW_IN(111, in.lines, i - lineStart + 1);
 			}
 			case IN::T: {
+				if (ch == IN_CODE_ENDL) {
+					if (temp != "") {
+						in.words.push_back({ temp, in.lines, wordCol });
+						temp = "";
+					}
+					in.lines++;
+					lineStart = i + 1;
+					break;
+				}
 				if (temp.empty()) {
-					wordCol = i - lineStart + 1;   
+					wordCol = i - lineStart + 1;
 				}
 				temp += ch;
-				result[InPosText++] = ch;
 				break;
 			}
 			case IN::I: {
@@ -48,15 +54,12 @@ namespace In {
 			case IN::O:
 			case IN::S: {
 				if (temp != "") {
-					words.push_back({ temp, in.lines, wordCol });
+					in.words.push_back({ temp, in.lines, wordCol });
 					temp = "";
 				}
-				int tokCol = i - lineStart + 1;   
+				int tokCol = i - lineStart + 1;
 
 				if (ch == ' ' || ch == '\t') {
-					if (InPosText > 0 && result[InPosText - 1] != ' ' && result[InPosText - 1] != '\n') {
-						result[InPosText++] = ' ';
-					}
 					break;
 				}
 
@@ -80,65 +83,30 @@ namespace In {
 					}
 				}
 
-
 				if ((ch == ':' && i + 1 < in.size && buff[i + 1] == '=') ||
 					(ch == '-' && i + 1 < in.size && buff[i + 1] == '>')) {
 					temp += buff[i + 1];
 					++i;
 				}
 
-				words.push_back({ temp, in.lines, tokCol });
-				if (InPosText != 0 && result[InPosText - 1] != '\n' && result[InPosText - 1] != ' ') {
-					result[InPosText++] = ' ';
-				}
-				for (int k = 0; k < temp.size(); k++) {
-					result[InPosText++] = temp[k];
-				}
-				if (i + 1 < in.size && buff[i + 1] != '\n') {
-					result[InPosText++] = ' ';
-				}
+				in.words.push_back({ temp, in.lines, tokCol });
 				temp = "";
 				break;
 			}
 			default: {
-				if (temp != "") {
-					words.push_back({ temp, in.lines, wordCol });
-					temp = "";
-				}
-				if (result[InPosText - 1] != ' ') {
-					result[InPosText++] = ' ';
-				}
-				result[InPosText++] = '|';
-				_itoa(in.lines, t, 10);
-				for (int l = 0; l < strlen(t); l++) {
-					result[InPosText++] = t[l];
-				}
-				in.lines++;
-				result[InPosText++] = ch;
-				lineStart = i + 1; 
+				continue;
 			}
 			}
 		}
 
 		if (temp != "") {
-			words.push_back({ temp, in.lines, wordCol });
+			in.words.push_back({ temp, in.lines, wordCol });
 			temp = "";
 		}
 
-		if (result[InPosText - 1] != ' ') {
-			result[InPosText++] = ' ';
-		}
-		result[InPosText++] = '|';
-		_itoa(in.lines, t, 10);
-		for (int l = 0; l < strlen(t); l++) {
-			result[InPosText++] = t[l];
-		}
-		result[InPosText] = '\0';
-		in.text = result;
+		in.text = (unsigned char*)buff;
 
 		file.close();
-		delete[] buff;
-		delete[] t;
 		return in;
 	}
 

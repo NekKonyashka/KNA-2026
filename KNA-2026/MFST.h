@@ -96,6 +96,8 @@ namespace MFST
         char* getCSt(char* buf);                                // получить содержимое стека
         char* getCLenta(char* buf, short pos, short n = 25);    // лента: n символов с pos
         char* getDiagnosis(short n, char* buf);                 // получить n-ую строку диагностики или ""
+        bool getdiagnosiserror(short n, Error::ERROR& er);
+
         bool savestate();                                       // сохранить состояние автомата
         bool reststate();                                       // восстановить состояние автомата
         bool push_chain(                                        // поместить цепочку правила в стек
