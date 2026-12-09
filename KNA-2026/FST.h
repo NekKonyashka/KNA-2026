@@ -3,41 +3,40 @@
 #include <string>
 namespace FST
 {
-    struct RELATION    // ребро:символ -> вершина графа переходов КА
+    struct RELATION   
     {
-        //char symbol
-        char symbol;    // символ перехода
-        short nnode;    // номер смежной вершины
+        char symbol;   
+        short nnode;   
 
         RELATION(
-            char c = 0x00,    // символ перехода
-            short ns = NULL   // новое состояние
+            char c = 0x00,  
+            short ns = NULL  
         );
     };
 
-    struct NODE    // вершина графа переходов
+    struct NODE    
     {
-        short n_relation;    // количество инцидентных ребер
-        RELATION* relations; // инцидентные ребра
+        short n_relation;   
+        RELATION* relations; 
 
         NODE();
         NODE(
-            short n,         // количество инцидентных ребер
-            RELATION rel, ... // список ребер
+            short n,         
+            RELATION rel, ... 
         );
     };
 
-    struct FST    // недетерминированный конечный автомат
+    struct FST    
     {
-        std::string string;        // цепочка (строка, завершается 0x00)
-        short position;      // текущая позиция в цепочке
-        short nstates;       // количество состояний автомата
-        NODE* nodes;         // граф переходов: [0] - начальное состояние, [nstate-1] - конечное
-        short* rstates;      // возможные состояния автомата на данной позиции
+        std::string string;        
+        short position;      
+        short nstates;      
+        NODE* nodes;         
+        short* rstates;     
         FST(
-            std::string s,         // цепочка (строка, завершается 0x00)
-            short ns,        // количество состояний автомата
-            NODE n, ...      // список состояний (граф переходов)
+            std::string s,        
+            short ns,       
+            NODE n, ...      
         );
     };
 

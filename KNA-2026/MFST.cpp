@@ -3,36 +3,35 @@
 #include <iomanip>
 #include <cstdio>
 
-// ---------- отладка: трассировка (лекция 18, раздел 11) ----------
-int  FST_TRACE_n = -1;                      // счётчик шагов (-1, чтобы первый шаг был 0)
-char rbuf[205], sbuf[1024], lbuf[1024];     // буферы для печати правила, стека и ленты
+
+int  FST_TRACE_n = -1;                      
+char rbuf[205], sbuf[1024], lbuf[1024];     
 
 #define NS(n)   GRB::Rule::Chain::N(n)
 #define TS(n)   GRB::Rule::Chain::T(n)
 #define ISNS(n) GRB::Rule::Chain::isN(n)
 
-// начало шага: номер, правило, лента, стек
+
 #define MFST_TRACE1 (*trace) << std::setw(4) << std::left << ++FST_TRACE_n << ": " \
     << std::setw(20) << std::left << rule.getCRule(rbuf, nrulechain) \
     << std::setw(30) << std::left << getCLenta(lbuf, lenta_position) \
     << std::setw(20) << std::left << getCSt(sbuf) \
     << std::endl;
 
-// продолжение шага: только лента и стек
+
 #define MFST_TRACE2 (*trace) << std::setw(4) << std::left << FST_TRACE_n << ": " \
     << std::setw(20) << std::left << " " \
     << std::setw(30) << std::left << getCLenta(lbuf, lenta_position) \
     << std::setw(20) << std::left << getCSt(sbuf) \
     << std::endl;
 
-// шаг со сравнением терминала
+
 #define MFST_TRACE3 (*trace) << std::setw(4) << std::left << ++FST_TRACE_n << ": " \
     << std::setw(20) << std::left << " " \
     << std::setw(30) << std::left << getCLenta(lbuf, lenta_position) \
     << std::setw(20) << std::left << getCSt(sbuf) \
     << std::endl;
 
-// сообщение с новым номером шага / с текущим номером
 #define MFST_TRACE4(c) (*trace) << std::setw(4) << std::left << ++FST_TRACE_n << ": " \
     << std::setw(20) << std::left << c << std::endl;
 #define MFST_TRACE5(c) (*trace) << std::setw(4) << std::left << FST_TRACE_n << ": " \
@@ -42,7 +41,7 @@ char rbuf[205], sbuf[1024], lbuf[1024];     // буферы для печати правила, стека 
 
 namespace MFST
 {
-    // ---------- MfstState ----------
+
     MfstState::MfstState()
     {
         lenta_position = 0;
@@ -66,10 +65,9 @@ namespace MFST
         nrulechain = pnrulechain;
     }
 
-    // ---------- MfstDiagnosis ----------
     Mfst::MfstDiagnosis::MfstDiagnosis()
     {
-        lenta_position = -1;            // -1 означает "ячейка пуста"
+        lenta_position = -1;           
         rc_step = SURPRISE;
         nrule = -1;
         nrule_chain = -1;
@@ -84,7 +82,7 @@ namespace MFST
         nrule_chain = pnrule_chain;
     }
 
-    // ---------- Mfst ----------
+
     Mfst::Mfst()
     {
         lenta = 0;
@@ -99,7 +97,6 @@ namespace MFST
         grebach = pgrebach;
         lex = plex;
 
-        // лента = все лексемы + символ дна стека '$' в конце
         lenta_size = lex.lextable.size + 1;
         lenta = new GRBALPHABET[lenta_size];
         for (int k = 0; k < lenta_size - 1; k++)
@@ -110,11 +107,11 @@ namespace MFST
         lenta_position = 0;
         nrule = -1;
         nrulechain = -1;
-        st.push(grebach.stbottomT);     // дно стека
-        st.push(grebach.startN);        // стартовый символ
+        st.push(grebach.stbottomT);     
+        st.push(grebach.startN);       
     }
 
-    // содержимое стека в виде строки: вершина стека слева
+
     char* Mfst::getCSt(char* buf)
     {
         for (int k = (signed)st.size() - 1; k >= 0; --k)
@@ -126,7 +123,7 @@ namespace MFST
         return buf;
     }
 
-    // n символов ленты, начиная с позиции pos
+
     char* Mfst::getCLenta(char* buf, short pos, short n)
     {
         short i, k = (pos + n < lenta_size) ? pos + n : lenta_size;
@@ -136,10 +133,7 @@ namespace MFST
         return buf;
     }
 
-    // Код, строка и позиция n-й диагностики. Код берётся из правила, на котором автомат остановился, но R, V и N
-    // не находят цепочку на любой лексеме, с которой не может начаться инструкция. Сообщения «функция должна
-    // завершаться ret» (R) и «ошибка в теле процедуры» (V) верны, только если вместо инструкции встретился end
-    // (или конец текста); на любой другой лексеме это ошибочный оператор (601).
+
     static void DiagInfo(Mfst& m, short n, int& id, int& line, int& col)
     {
         int lpos = m.diagnosis[n].lenta_position;
@@ -151,15 +145,13 @@ namespace MFST
         {
             id = 601;
         }
-        if (lpos >= m.lex.lextable.size)                // позиция на '$' -> берём последнюю лексему
+        if (lpos >= m.lex.lextable.size)                
             lpos = m.lex.lextable.size - 1;
         line = m.lex.lextable.table[lpos].sn;
         col = m.lex.lextable.table[lpos].col;
     }
 
-    // n-я диагностика, которую нужно показать; false - ячейки нет или показывать её не нужно:
-    // выводятся только самые глубокие диагностики (одна позиция ленты) и без повторов; правило S не показывается,
-    // если на той же позиции есть более конкретное правило (S ошибается на каждой неподошедшей цепочке и только шумит)
+
     bool Mfst::getdiagnosiserror(short n, Error::ERROR& err)
     {
         if (n < 0 || n >= MFST_DIAGN_NUMBER || diagnosis[n].lenta_position < 0 || diagnosis[n].nrule < 0)
@@ -175,7 +167,7 @@ namespace MFST
         }
         int id, line, col;
         DiagInfo(*this, n, id, line, col);
-        for (short j = 0; j < n; j++)                   // повтор уже показанной диагностики
+        for (short j = 0; j < n; j++)                  
         {
             if (diagnosis[j].lenta_position != diagnosis[0].lenta_position || diagnosis[j].nrule < 0) continue;
             int id2, line2, col2;
@@ -186,7 +178,7 @@ namespace MFST
         return true;
     }
 
-    // n-ая строка диагностики; если её нет, возвращается пустая строка
+
     char* Mfst::getDiagnosis(short n, char* buf)
     {
         char* rc = (char*)"";
@@ -224,7 +216,7 @@ namespace MFST
         return rc;
     }
 
-    // реверс цепочки кладётся в стек: первый символ цепочки оказывается на вершине
+
     bool Mfst::push_chain(GRB::Rule::Chain chain)
     {
         for (int k = chain.size - 1; k >= 0; k--)
@@ -237,7 +229,7 @@ namespace MFST
         RC_STEP rc = SURPRISE;
         if (lenta_position < lenta_size)
         {
-            if (ISNS(st.top()))                                 // на вершине нетерминал
+            if (ISNS(st.top()))                         
             {
                 GRB::Rule rule;
                 if ((nrule = grebach.getRule(st.top(), rule)) >= 0)
@@ -246,13 +238,13 @@ namespace MFST
                     if ((nrulechain = rule.getNextChain(lenta[lenta_position], chain, nrulechain + 1)) >= 0)
                     {
                         MFST_TRACE1
-                            savestate();                            // сохраняем ДО pop/push
+                            savestate();                           
                         st.pop();
                         push_chain(chain);
                         rc = NS_OK;
                         MFST_TRACE2
                     }
-                    else                                        // подходящей цепочки нет
+                    else                                   
                     {
                         MFST_TRACE4("TNS_NORULECHAIN/NS_NORULE")
                             savediagnosis(NS_NORULECHAIN);
@@ -260,9 +252,9 @@ namespace MFST
                     }
                 }
                 else
-                    rc = NS_ERROR;                              // нетерминала нет в грамматике
+                    rc = NS_ERROR;                             
             }
-            else if (st.top() == lenta[lenta_position])         // терминал совпал с лентой
+            else if (st.top() == lenta[lenta_position])         
             {
                 lenta_position++;
                 st.pop();
@@ -270,11 +262,11 @@ namespace MFST
                 rc = TS_OK;
                 MFST_TRACE3
             }
-            else                                                // терминал не совпал
+            else                                                
             {
                 MFST_TRACE4("TS_NOK/NS_NORULECHAIN")
                     savediagnosis(TS_NOK);
-                rc = reststate() ? TS_NOK : NS_NORULE;          // откатываться некуда -> разбор не удался
+                rc = reststate() ? TS_NOK : NS_NORULE;          
             }
         }
         else
@@ -303,7 +295,6 @@ namespace MFST
         {
             MFST_TRACE4("------>LENTA_END")
                 (*trace) << "------------------------------------------------------------------------------------------" << std::endl;
-            // номер строки последней настоящей лексемы (на ленте после неё стоит '$')
             int lines = (lenta_size >= 2) ? lex.lextable.table[lenta_size - 2].sn : 0;
             (*trace) << std::setw(4) << std::left << 0 << ": всего строк " << lines
                 << ", синтаксический анализ выполнен без ошибок" << std::endl;
@@ -340,7 +331,7 @@ namespace MFST
         return rc;
     }
 
-    // сохранить дерево вывода: номера правил и цепочек (понадобится для генерации кода)
+
     bool Mfst::savededucation()
     {
         MfstState state;

@@ -392,10 +392,6 @@ namespace LEX {
 		return overflow ? TI_NUMBER_MAXSIZE : value;
 	}
 
-
-	// ѕоиск видимой записи по стеку областей, от внутренней к глобальной: block == true - ищетс€ блок,
-	// иначе переменна€, параметр или счЄтчик. Ѕлоки лежат в глобальной области, переменные - в области своего
-	// блока, поэтому переменна€ может носить то же им€, что и блок (п. 1.15 спецификации).
 	static int FindVisibleKind(IT::IdTable& it, const std::string& name, bool block) {
 		for (int s = (int)scopes.size() - 1; s >= 0; --s) {
 			int idx = IT::IsId(it, name, scopes[s]);
@@ -409,9 +405,6 @@ namespace LEX {
 	int AddIDtoTable(IT::IdTable& it, LT::LexTable& lt, int ind, std::vector<In::WORD>& words) {
 		std::string name = words[ind].str;
 		LT::Entry prev = (lt.size > 0) ? LT::GetEntry(lt, lt.size - 1) : LT::Entry{};
-
-		// ¬ид вхождени€ определ€етс€ по соседним словам: после fn - определение блока; перед ':' или после as -
-		// объ€вление переменной, параметра или счЄтчика; перед '(' - вызов; иначе - использование значени€.
 		bool call = ind + 1 < (int)words.size() && words[ind + 1].str == "(";
 		bool decl = prev.lexema == LEX_AS || (ind + 1 < (int)words.size() && words[ind + 1].str == ":");
 
@@ -420,16 +413,16 @@ namespace LEX {
 			idx = IT::IsId(it, name, "");
 		}
 		else if (decl) {
-			idx = FindVisibleKind(it, name, false);            // блок с таким именем объ€влению не мешает
+			idx = FindVisibleKind(it, name, false);         
 		}
 		else if (call) {
-			idx = FindVisibleKind(it, name, true);             // вызов: сначала блок
+			idx = FindVisibleKind(it, name, true);            
 			if (idx == TI_NULLIDX) {
-				idx = FindVisibleKind(it, name, false);        // блока нет, но есть переменна€: ошибка 325
+				idx = FindVisibleKind(it, name, false);       
 			}
 		}
 		else {
-			idx = FindVisibleKind(it, name, false);            // значение: им€ блока без скобок переменной не считаетс€
+			idx = FindVisibleKind(it, name, false);           
 		}
 
 		if (idx == TI_NULLIDX) {
@@ -520,7 +513,7 @@ namespace LEX {
 		{
 			if (Check(words[i].str, typeNumber))
 			{
-				LT::Entry ent = { LEX_NUMBER, words[i].line, LT_TI_NULLIDX, (char)IT::NUM };      // в op - тип, нужен дл€ преобразовани€ тип(E)
+				LT::Entry ent = { LEX_NUMBER, words[i].line, LT_TI_NULLIDX, (char)IT::NUM };     
 				LT::Add(lextable, ent);
 				SetType(idtable, lextable, i, words);
 			}

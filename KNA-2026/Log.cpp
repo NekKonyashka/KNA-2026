@@ -100,7 +100,6 @@ namespace Log {
 	}
 
 
-	// Дополнительный файл журнала: <журнал><ext> (спецификация, п. 2.3, таблица 2.3)
 	LOG getextra(LOG log, const wchar_t* ext) {
 		LOG extra;
 		std::wstring name = std::wstring(log.logfile) + ext;
@@ -113,8 +112,7 @@ namespace Log {
 		return extra;
 	}
 
-	// Таблица лексем: номер строки и лексемы этой строки подряд; после лексемы с записью в ТИ - (idxTi).
-	// Формат по листингу 3.15 спецификации. Служебные '0' (место, освободившееся после ПОЛИЗ) не выводятся.
+
 	static void PrintLexemes(std::ofstream& out, LT::LexTable& lextable, bool polish) {
 		out << std::left << std::setw(8) << "СТРОКА" << "ЛЕКСЕМЫ";
 		int currentLine = -1;
@@ -132,19 +130,19 @@ namespace Log {
 				out << "(" << ent.idxTi << ")";
 			}
 			if (polish && ent.lexema == LEX_PLUS) {
-				out << "(" << ent.op << ")";          // символ операции: + - * / #
+				out << "(" << ent.op << ")";          
 			}
 			if (polish && ent.lexema == LEX_AT) {
-				out << ent.params;                     // число аргументов вызова
+				out << ent.params;                     
 			}
 			if (polish && ent.lexema == LEX_NUMBER) {
-				out << "(" << TypeName((IT::IDDATATYPE)ent.op) << ")";   // целевой тип преобразования
+				out << "(" << TypeName((IT::IDDATATYPE)ent.op) << ")"; 
 			}
 		}
 		out << "\n";
 	}
 
-	// Таблица лексем -> файл <журнал>.lex (п. 3.5.2 спецификации)
+
 	void WriteLexTable(LOG log, LT::LexTable& lextable)
 	{
 		LOG f = getextra(log, L".lex");
@@ -160,8 +158,7 @@ namespace Log {
 			<< ",номер строки - " << warning.inext.line << ",номер столбца - " << warning.inext.col;
 	}
 
-	// Таблица идентификаторов -> файл <журнал>.id (п. 3.5.3, таблица 3.11 спецификации):
-	// одна строка на запись, значение - последним столбцом, чтобы длинные литералы не сдвигали остальные
+
 	void WriteIdTable(LOG log, IT::IdTable& idtable)
 	{
 		LOG f = getextra(log, L".id");
@@ -212,22 +209,20 @@ namespace Log {
 		Close(f);
 	}
 
-	// Правила грамматики, применённые при разборе -> файл <журнал>.rules (п. 2.3 спецификации):
-	// порядковый номер и правило. Вызывать после успешного mfst.start().
 	void WriteSyntaxRules(LOG log, MFST::Mfst& mfst)
 	{
 		LOG f = getextra(log, L".rules");
 		char buf[205];
+		*f.stream << std::left << std::setfill(' ') << std::setw(6) << "НОМЕР" << std::setw(8) << "ПОЗИЦИЯ" << "ПРАВИЛО" << "\n";
 		for (unsigned short k = 0; k < mfst.storestate.size(); k++) {
 			MFST::MfstState state = mfst.storestate.c[k];
 			GRB::Rule rule = mfst.grebach.getRule(state.nrule);
-			*f.stream << std::left << std::setw(6) << k + 1 << std::setw(6) << state.lenta_position  << rule.getCRule(buf, state.nrulechain) << "\n";
+			*f.stream << std::left << std::setw(6) << k + 1 << std::setw(8) << state.lenta_position  << rule.getCRule(buf, state.nrulechain) << "\n";
 		}
 		Close(f);
 	}
 
-	// ПОЛИЗ -> файл <журнал>.pol: та же таблица лексем после преобразования выражений;
-	// после v - символ операции в скобках, после @ - число аргументов, после t - целевой тип
+
 	void WritePolish(LOG log, LT::LexTable& lextable)
 	{
 		LOG f = getextra(log, L".pol");

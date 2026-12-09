@@ -48,29 +48,25 @@ namespace POLISH {
         return -1;
     }
 
-    // Число повторений цикла (a : E) не завершается ';', поэтому конец выражения ищется разбором по
-    // грамматике п. 1.13 спецификации: операнд { v операнд }, перед операндом допустим унарный минус;
-    // операнд - литерал, идентификатор, вызов, преобразование типа или выражение в скобках.
-    // Возвращает индекс первой лексемы после выражения или -1, если выражение записано неверно.
     static int ExprEnd(LT::LexTable& lt, int i) {
-        bool operand = true;                        // true - ждём операнд, false - ждём операцию
+        bool operand = true;                        
         while (i < lt.size) {
             char c = lt.table[i].lexema;
             if (operand) {
-                if (c == LEX_PLUS) {                // унарная операция
+                if (c == LEX_PLUS) {                
                     i++;
                 }
                 else if (c == LEX_LITERAL) {
                     i++;
                     operand = false;
                 }
-                else if (c == LEX_LEFTHESIS) {      // (выражение)
+                else if (c == LEX_LEFTHESIS) {      
                     i = SkipParens(lt, i);
                     operand = false;
                 }
                 else if (c == LEX_ID || c == LEX_NUMBER) {
                     bool call = i + 1 < lt.size && lt.table[i + 1].lexema == LEX_LEFTHESIS;
-                    i = call ? SkipParens(lt, i + 1) : i + 1;   // id, id(...) или тип(...)
+                    i = call ? SkipParens(lt, i + 1) : i + 1;  
                     operand = false;
                 }
                 else {
@@ -81,14 +77,14 @@ namespace POLISH {
                 }
             }
             else {
-                if (c != LEX_PLUS) {                // не операция - выражение закончилось
+                if (c != LEX_PLUS) {               
                     return i;
                 }
                 i++;
                 operand = true;
             }
         }
-        return operand ? -1 : i;                    // лексемы кончились: после операции нужен операнд
+        return operand ? -1 : i;                   
     }
 
 
@@ -111,11 +107,11 @@ namespace POLISH {
                 }
                 break;
             }
-            case LEX_NUMBER: {                                          // преобразование типа: тип(E), п. 1.13
+            case LEX_NUMBER: {                                          
                 if (i + 1 >= to || lt.table[i + 1].lexema != LEX_LEFTHESIS) {
                     return -1;
                 }
-                st.push(e);                                             // в ПОЛИЗ попадёт после своего операнда
+                st.push(e);                                            
                 break;
             }
             case LEX_LEFTHESIS: {
@@ -172,7 +168,7 @@ namespace POLISH {
                     argc.pop();
                     out.push_back(at);
                 }
-                else if (!st.empty() && st.top().lexema == LEX_NUMBER) {  // закрыта скобка преобразования типа
+                else if (!st.empty() && st.top().lexema == LEX_NUMBER) {  
                     out.push_back(st.top());
                     st.pop();
                 }

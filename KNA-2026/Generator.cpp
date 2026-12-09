@@ -3,36 +3,31 @@
 #include <map>
 #include <string>
 #include <vector>
-
-// Модель памяти (спецификация, п. 1.17): литералы text - в сегменте .const, переменные и параметры - в стековом
-// кадре блока (number - 4 байта, smallnumber - 2 байта, text - буфер 256 байт). Значения выражений вычисляются
-// на аппаратном стеке по обратной польской записи: значение number и smallnumber - 32-разрядное со знаком,
-// значение text - адрес первого байта строки. Результат блока возвращается в EAX; для блока типа text вызывающий
-// передаёт скрытый первый параметр - адрес буфера для результата. Соглашение о вызовах - stdcall (п. 1.22).
+#include <sstream>
 
 namespace GEN {
-	struct Ctx {                          // данные одного блока
-		std::map<int, int> varOff;        // индекс записи ТИ -> смещение от EBP
-		std::map<int, int> callBuf;       // позиция '@' -> смещение буфера результата вызова блока типа text
-		std::map<int, int> loopCnt;       // позиция repeat -> смещение скрытого числа повторений
-		std::map<int, int> loopIter;      // позиция repeat -> смещение счётчика итераций
-		int local;                        // занято байт локальных данных
-		IT::IDDATATYPE ret;               // тип результата блока
+	struct Ctx {                        
+		std::map<int, std::string> varMem;  
+		std::map<int, std::string> callBuf; 
+		std::map<int, std::string> loopCnt;
+		std::map<int, std::string> loopIter; 
+		IT::IDDATATYPE ret;               
 		bool isMain;
-		int paramBytes;                   // размер параметров в байтах (операнд команды ret)
-		bool returned;                    // ret уже выдан
+		int paramBytes;                 
+		bool returned;                   
 	};
 
-	struct Loop {                         // открытый цикл repeat
+	struct Loop {                       
 		int label;
-		int iter;
+		std::string iter;
 	};
 
 	static std::ostream* out;
 	static LT::LexTable* lt;
 	static IT::IdTable* it;
 	static int labels;
-	static std::map<int, int> callStart;  // начало ПОЛИЗ вызова-оператора -> позиция его ';'
+	static std::map<int, int> callStart;  
+	static std::vector<std::string> dataLines;  
 
 	static void Line(const std::string& s) {
 		*out << "\t" << s << "\n";
@@ -42,10 +37,7 @@ namespace GEN {
 		return std::to_string(n);
 	}
 
-	static std::string Mem(int off) {
-		if (off < 0) {
-			return "[ebp-" + Num(-off) + "]";
-		}
+	static std::string Mem(int off) {                          
 		return "[ebp+" + Num(off) + "]";
 	}
 
@@ -53,7 +45,7 @@ namespace GEN {
 		return "L" + Num(n);
 	}
 
-	static std::string Mangle(const std::string& name) {      // имя блока -> метка ассемблера
+	static std::string Mangle(const std::string& name) {     
 		if (name == "main") {
 			return name;
 		}
@@ -81,11 +73,11 @@ namespace GEN {
 		return i;
 	}
 
-	static bool IsLibrary(IT::Entry& e) {                      // power и extent занесены в таблицу до разбора
+	static bool IsLibrary(IT::Entry& e) {                     
 		return e.idtype == IT::F && e.idxfirstLE < 0;
 	}
 
-	// ---------- заголовок и константы ----------
+
 
 	static void Head() {
 		*out << ".586P\n";
@@ -115,8 +107,7 @@ namespace GEN {
 			if (e.idtype != IT::L || e.iddatatype != IT::TXT) {
 				continue;
 			}
-			// Байты строки выводятся числами, кроме печатных ASCII-символов (без кавычки): так в исходном тексте на
-			// ассемблере нет проблем с кавычками и кодировкой.
+
 			std::vector<std::string> items;
 			std::string run = "";
 			for (int n = 0; n < e.value.vstr.len; n++) {
@@ -159,34 +150,54 @@ namespace GEN {
 		*out << "\n";
 	}
 
-	// ---------- кадр блока ----------
 
-	static int Alloc(Ctx& c, int size, int align) {
-		c.local += size;
-		while (c.local % align != 0) {
-			c.local++;
+	static void Data() {
+		*out << ".data\n";
+		for (size_t k = 0; k < dataLines.size(); k++) {
+			*out << dataLines[k] << "\n";
 		}
-		return -c.local;
+		*out << "\n";
+	}
+
+	static std::string SafeName(const std::string& name) {    
+		static const char* hex = "0123456789ABCDEF";
+		std::string r = "";
+		for (size_t k = 0; k < name.size(); k++) {
+			unsigned char c = (unsigned char)name[k];
+			if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_') {
+				r += (char)c;
+			}
+			else {
+				r += "_x";
+				r += hex[c >> 4];
+				r += hex[c & 15];
+			}
+		}
+		return r;
+	}
+
+	static std::string NewData(const std::string& name, IT::IDDATATYPE t) {
+		if (t == IT::TXT) {
+			dataLines.push_back("\t" + name + " BYTE " + Num(TI_TEXT_MAXSIZE + 1) + " dup(0)");
+		}
+		else if (t == IT::SMNUM) {
+			dataLines.push_back("\t" + name + " WORD 0");
+		}
+		else {
+			dataLines.push_back("\t" + name + " DWORD 0");
+		}
+		return name;
 	}
 
 	static void AddVar(Ctx& c, int idx) {
-		if (c.varOff.find(idx) != c.varOff.end()) {
+		if (c.varMem.find(idx) != c.varMem.end()) {
 			return;
 		}
-		IT::IDDATATYPE t = it->table[idx].iddatatype;
-		if (t == IT::TXT) {
-			c.varOff[idx] = Alloc(c, TI_TEXT_MAXSIZE + 1, 4);
-		}
-		else if (t == IT::SMNUM) {
-			c.varOff[idx] = Alloc(c, 2, 2);
-		}
-		else {
-			c.varOff[idx] = Alloc(c, 4, 4);
-		}
+		IT::Entry& v = it->table[idx];
+		c.varMem[idx] = NewData("v" + Num(idx) + "_" + SafeName(v.id), v.iddatatype);
 	}
 
-	// Распределение памяти для тела блока: локальные переменные и счётчики, буферы результатов вызовов text,
-	// скрытые счётчики циклов.
+
 	static void PreScan(Ctx& c, int from, int to) {
 		for (int j = from; j < to; j++) {
 			LT::Entry e = lt->table[j];
@@ -196,27 +207,26 @@ namespace GEN {
 			else if (e.lexema == LEX_AT) {
 				IT::Entry& callee = it->table[lt->table[j - 1].idxTi];
 				if (callee.iddatatype == IT::TXT && !IsLibrary(callee)) {
-					c.callBuf[j] = Alloc(c, TI_TEXT_MAXSIZE + 1, 4);
+					c.callBuf[j] = NewData("cb" + Num(j), IT::TXT);
 				}
 			}
 			else if (e.lexema == LEX_REPEAT) {
-				c.loopCnt[j] = Alloc(c, 4, 4);
+				c.loopCnt[j] = NewData("lc" + Num(j), IT::NUM);
 				int k = j + 2 + e.params;
 				while (lt->table[k].lexema == LEX_FILL) {
 					k++;
 				}
 				if (lt->table[k].lexema == LEX_AS) {
 					AddVar(c, lt->table[k + 1].idxTi);
-					c.loopIter[j] = c.varOff[lt->table[k + 1].idxTi];
+					c.loopIter[j] = c.varMem[lt->table[k + 1].idxTi];
 				}
 				else {
-					c.loopIter[j] = Alloc(c, 4, 4);
+					c.loopIter[j] = NewData("li" + Num(j), IT::NUM);
 				}
 			}
 		}
 	}
 
-	// ---------- выражения ----------
 
 	static IT::IDDATATYPE ResultType(IT::IDDATATYPE a, IT::IDDATATYPE b) {
 		return (a == IT::SMNUM || b == IT::SMNUM) ? IT::SMNUM : IT::NUM;
@@ -224,17 +234,17 @@ namespace GEN {
 
 	static void LoadVar(Ctx& c, int idx) {
 		IT::Entry& v = it->table[idx];
-		int off = c.varOff[idx];
+		std::string m = c.varMem[idx];
 		if (v.iddatatype == IT::TXT) {
-			Line("lea eax, " + Mem(off));
+			Line("lea eax, " + m);
 			Line("push eax");
 		}
 		else if (v.iddatatype == IT::SMNUM) {
-			Line("movsx eax, word ptr " + Mem(off));
+			Line("movsx eax, word ptr " + m);
 			Line("push eax");
 		}
 		else {
-			Line("push dword ptr " + Mem(off));
+			Line("push dword ptr " + m);
 		}
 	}
 
@@ -250,7 +260,7 @@ namespace GEN {
 		else if (op == '*') {
 			Line("imul eax, ebx");
 		}
-		else {                                           // '/' и '#': деление знаковое, к нулю
+		else {                                           
 			int lz = labels++;
 			int lm = labels++;
 			int le = labels++;
@@ -259,7 +269,7 @@ namespace GEN {
 			Line("push 900");
 			Line("call rterror");
 			*out << Lab(lz) << ":\n";
-			Line("cmp ebx, -1");                         // INT_MIN / -1 вызвало бы аппаратное исключение
+			Line("cmp ebx, -1");                        
 			Line("jne " + Lab(lm));
 			Line(op == '/' ? "neg eax" : "xor eax, eax");
 			Line("jmp " + Lab(le));
@@ -272,7 +282,7 @@ namespace GEN {
 			*out << Lab(le) << ":\n";
 		}
 		if (t == IT::SMNUM) {
-			Line("movsx eax, ax");                       // результат smallnumber - по модулю 2^16
+			Line("movsx eax, ax");                      
 		}
 		Line("push eax");
 	}
@@ -280,7 +290,6 @@ namespace GEN {
 	static void CallBlock(Ctx& c, int pos, std::vector<IT::IDDATATYPE>& ts) {
 		int n = lt->table[pos].params;
 		IT::Entry& callee = it->table[lt->table[pos - 1].idxTi];
-		// аргументы лежат на стеке слева направо, а stdcall требует справа налево: порядок меняется на обратный
 		for (int a = 0; a < n / 2; a++) {
 			int b = n - 1 - a;
 			std::string ma = a == 0 ? "[esp]" : "[esp+" + Num(4 * a) + "]";
@@ -295,8 +304,8 @@ namespace GEN {
 		}
 		bool library = IsLibrary(callee);
 		if (!library && callee.iddatatype == IT::TXT) {
-			Line("lea eax, " + Mem(c.callBuf[pos]));
-			Line("push eax");                            // скрытый параметр - буфер результата
+			Line("lea eax, " + c.callBuf[pos]);
+			Line("push eax");                            
 		}
 		Line("call " + (library ? callee.id : Mangle(callee.id)));
 		if (callee.iddatatype != IT::VOID) {
@@ -305,7 +314,7 @@ namespace GEN {
 		}
 	}
 
-	// Генерация выражения: ПОЛИЗ из лексем [from, to). Значение остаётся на вершине стека (для процедуры - ничего).
+	
 	static IT::IDDATATYPE GenExpr(Ctx& c, int from, int to) {
 		std::vector<IT::IDDATATYPE> ts;
 		for (int j = from; j < to; j++) {
@@ -313,7 +322,7 @@ namespace GEN {
 			switch (e.lexema) {
 			case LEX_ID: {
 				if (j + 1 < to && lt->table[j + 1].lexema == LEX_AT) {
-					break;                               // имя вызываемого блока: вызов выполняется на лексеме '@'
+					break;                              
 				}
 				LoadVar(c, e.idxTi);
 				ts.push_back(it->table[e.idxTi].iddatatype);
@@ -330,8 +339,8 @@ namespace GEN {
 				ts.push_back(l.iddatatype);
 				break;
 			}
-			case LEX_PLUS: {                             // лексема 'v': арифметическая операция
-				if (e.params == 1) {                     // унарный минус
+			case LEX_PLUS: {                             
+				if (e.params == 1) {                     
 					IT::IDDATATYPE t = ts.empty() ? IT::NUM : ts.back();
 					Line("pop eax");
 					Line("neg eax");
@@ -351,7 +360,7 @@ namespace GEN {
 				}
 				break;
 			}
-			case LEX_NUMBER: {                           // преобразование типа: целевой тип в поле op
+			case LEX_NUMBER: {                           
 				IT::IDDATATYPE target = (IT::IDDATATYPE)e.op;
 				if (target == IT::SMNUM) {
 					Line("pop eax");
@@ -376,54 +385,54 @@ namespace GEN {
 		return ts.empty() ? IT::VOID : ts.back();
 	}
 
-	// ---------- инструкции ----------
 
-	static void Store(Ctx& c, int idx) {                  // значение выражения на вершине стека -> переменная
+
+	static void Store(Ctx& c, int idx) {                  
 		IT::Entry& v = it->table[idx];
-		int off = c.varOff[idx];
+		std::string m = c.varMem[idx];
 		if (v.iddatatype == IT::TXT) {
-			Line("lea eax, " + Mem(off));
+			Line("lea eax, " + m);
 			Line("push eax");
 			Line("call copytxt");
 		}
 		else if (v.iddatatype == IT::SMNUM) {
 			Line("pop eax");
-			Line("mov word ptr " + Mem(off) + ", ax");
+			Line("mov word ptr " + m + ", ax");
 		}
 		else {
-			Line("pop dword ptr " + Mem(off));
+			Line("pop dword ptr " + m);
 		}
 	}
 
-	static void Default(Ctx& c, int idx) {                // объявление без инициализации: значение по умолчанию
+	static void Default(Ctx& c, int idx) {                
 		IT::Entry& v = it->table[idx];
-		int off = c.varOff[idx];
+		std::string m = c.varMem[idx];
 		if (v.iddatatype == IT::TXT) {
-			Line("mov byte ptr " + Mem(off) + ", 0");
+			Line("mov byte ptr " + m + ", 0");
 		}
 		else if (v.iddatatype == IT::SMNUM) {
-			Line("mov word ptr " + Mem(off) + ", 0");
+			Line("mov word ptr " + m + ", 0");
 		}
 		else {
-			Line("mov dword ptr " + Mem(off) + ", 0");
+			Line("mov dword ptr " + m + ", 0");
 		}
 	}
 
 	static void Capture(Ctx& c, int idx) {
 		IT::Entry& v = it->table[idx];
-		int off = c.varOff[idx];
+		std::string m = c.varMem[idx];
 		if (v.iddatatype == IT::TXT) {
-			Line("lea eax, " + Mem(off));
+			Line("lea eax, " + m);
 			Line("push eax");
 			Line("call inptxt");
 		}
 		else {
 			Line("call inpnum");
 			if (v.iddatatype == IT::SMNUM) {
-				Line("mov word ptr " + Mem(off) + ", ax");
+				Line("mov word ptr " + m + ", ax");
 			}
 			else {
-				Line("mov dword ptr " + Mem(off) + ", eax");
+				Line("mov dword ptr " + m + ", eax");
 			}
 		}
 	}
@@ -437,10 +446,10 @@ namespace GEN {
 	static void Return(Ctx& c, int from, int to) {
 		GenExpr(c, from, to);
 		if (c.isMain) {
-			Line("call ExitProcess");                    // значение выражения - код завершения программы
+			Line("call ExitProcess");                   
 		}
 		else if (c.ret == IT::TXT) {
-			Line("push dword ptr [ebp+8]");              // скрытый параметр - буфер результата
+			Line("push dword ptr [ebp+8]");              
 			Line("call copytxt");
 			Line("mov eax, dword ptr [ebp+8]");
 			Epilogue(c);
@@ -461,12 +470,12 @@ namespace GEN {
 		while (i < to) {
 			LT::Entry e = lt->table[i];
 			std::map<int, int>::iterator cs = callStart.find(i);
-			if (cs != callStart.end()) {                  // вызов блока как инструкция
+			if (cs != callStart.end()) {                  
 				int semi = cs->second;
 				Line("; block call, line " + Num(e.sn));
 				IT::IDDATATYPE t = GenExpr(c, i, semi);
 				if (t != IT::VOID) {
-					Line("add esp, 4");                   // результат не используется
+					Line("add esp, 4");                   
 				}
 				i = semi + 1;
 				continue;
@@ -475,7 +484,7 @@ namespace GEN {
 			case LEX_ID: {
 				int semi = FindSemi(i);
 				char next = lt->table[i + 1].lexema;
-				if (next == LEX_COLON) {                  // объявление: i : t ; или i : t = выражение ;
+				if (next == LEX_COLON) {                  
 					if (lt->table[i + 3].lexema == LEX_EQUALS) {
 						GenExpr(c, i + 4, semi);
 						Store(c, e.idxTi);
@@ -484,7 +493,7 @@ namespace GEN {
 						Default(c, e.idxTi);
 					}
 				}
-				else if (next == LEX_ASSIGN) {            // присваивание: i := выражение ;
+				else if (next == LEX_ASSIGN) {            
 					GenExpr(c, i + 2, semi);
 					Store(c, e.idxTi);
 				}
@@ -510,18 +519,18 @@ namespace GEN {
 				break;
 			}
 			case LEX_REPEAT: {
-				int cnt = c.loopCnt[i];
-				int iter = c.loopIter[i];
+				std::string cnt = c.loopCnt[i];
+				std::string iter = c.loopIter[i];
 				Loop lp;
 				lp.label = labels;
 				lp.iter = iter;
 				labels += 2;
 				GenExpr(c, i + 2, i + 2 + e.params);
-				Line("pop dword ptr " + Mem(cnt));
-				Line("mov dword ptr " + Mem(iter) + ", 0");
+				Line("pop dword ptr " + cnt);
+				Line("mov dword ptr " + iter + ", 0");
 				*out << Lab(lp.label) << ":\n";
-				Line("mov eax, dword ptr " + Mem(iter));
-				Line("cmp eax, dword ptr " + Mem(cnt));
+				Line("mov eax, dword ptr " + iter);
+				Line("cmp eax, dword ptr " + cnt);
 				Line("jge " + Lab(lp.label + 1));
 				loops.push_back(lp);
 				int k = i + 2 + e.params;
@@ -538,7 +547,7 @@ namespace GEN {
 				if (!loops.empty()) {
 					Loop lp = loops.back();
 					loops.pop_back();
-					Line("inc dword ptr " + Mem(lp.iter));
+					Line("inc dword ptr " + lp.iter);
 					Line("jmp " + Lab(lp.label));
 					*out << Lab(lp.label + 1) << ":\n";
 				}
@@ -553,10 +562,9 @@ namespace GEN {
 		}
 	}
 
-	// Блок: fn имя ( параметры ) -> тип тело end; fStart - позиция fn, fEnd - позиция end
+	
 	static void Block(int fStart, int fEnd) {
 		Ctx c;
-		c.local = 0;
 		c.returned = false;
 		int p = fStart + 1;
 		int nameIdx = lt->table[p].idxTi;
@@ -572,39 +580,31 @@ namespace GEN {
 			}
 			p++;
 		}
-		int bodyStart = p + 2;                            // за стрелкой - тип результата
+		int bodyStart = p + 2;                            
 		c.paramBytes = 4 * ((int)params.size() + hidden);
 
-		std::vector<int> textSlot;                        // слоты параметров text для копирования в локальные буферы
+		std::vector<int> textSlot;                       
 		for (size_t k = 0; k < params.size(); k++) {
 			int slot = 8 + 4 * (hidden + (int)k);
 			if (it->table[params[k]].iddatatype == IT::TXT) {
-				c.varOff[params[k]] = Alloc(c, TI_TEXT_MAXSIZE + 1, 4);
+				c.varMem[params[k]] = NewData("v" + Num(params[k]) + "_" + SafeName(it->table[params[k]].id), IT::TXT);
 				textSlot.push_back(slot);
 			}
 			else {
-				c.varOff[params[k]] = slot;
+				c.varMem[params[k]] = Mem(slot);
 				textSlot.push_back(0);
 			}
 		}
 		PreScan(c, bodyStart, fEnd);
 
 		std::string name = Mangle(fe.id);
-		*out << "; ---- " << (c.isMain ? "main" : "block") << " ----\n";
 		*out << name << " PROC\n";
 		Line("push ebp");
 		Line("mov ebp, esp");
-		int frame = (c.local + 3) / 4 * 4;
-		for (int off = 4096; off < frame; off += 4096) {  // кадр больше страницы: стек должен расти постранично
-			Line("test dword ptr [esp-" + Num(off) + "], eax");
-		}
-		if (frame > 0) {
-			Line("sub esp, " + Num(frame));
-		}
 		for (size_t k = 0; k < params.size(); k++) {
-			if (textSlot[k] != 0) {                       // параметр text передаётся адресом: копия в локальный буфер
+			if (textSlot[k] != 0) {                      
 				Line("push dword ptr " + Mem(textSlot[k]));
-				Line("lea eax, " + Mem(c.varOff[params[k]]));
+				Line("lea eax, " + c.varMem[params[k]]);
 				Line("push eax");
 				Line("call copytxt");
 			}
@@ -628,7 +628,7 @@ namespace GEN {
 			while (lt->table[p].lexema != LEX_ARROW) {
 				p++;
 			}
-			int depth = 1;                                // end блока и end циклов вложены друг в друга
+			int depth = 1;                               
 			int j = p + 2;
 			while (j < lt->size) {
 				if (lt->table[j].lexema == LEX_REPEAT) {
@@ -654,13 +654,19 @@ namespace GEN {
 		it = &idtable;
 		labels = 0;
 		callStart.clear();
-		for (int j = 0; j < lt->size; j++) {              // вызовы-операторы: ';' хранит начало ПОЛИЗ (Polish.cpp)
+		for (int j = 0; j < lt->size; j++) {             
 			if (lt->table[j].lexema == LEX_SEMICOLON && lt->table[j].params >= 0 && lt->table[j].params < j) {
 				callStart[lt->table[j].params] = j;
 			}
 		}
+		dataLines.clear();
+		std::ostringstream code;                          
+		out = &code;
+		Code();
+		out = &stream;
 		Head();
 		Const();
-		Code();
+		Data();
+		*out << code.str();
 	}
 }

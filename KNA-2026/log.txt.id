@@ -1,13 +1,7 @@
 №    ИМЯ                               ТИП     ВИД   ИНДЕКС_ТЛ  ОБЛАСТЬ_ВИДИМОСТИ   ЗНАЧЕНИЕ
 0    power                             NUMB    FUNC  -1         global              параметров: 2 (NUMB, NUMB)
 1    extent                            NUMB    FUNC  -1         global              параметров: 1 (TXT)
-2    функция                           NUMB    FUNC  1          global              параметров: 1 (NUMB)
-3    x                                 NUMB    PARM  3          функция             0
-4    result                            NUMB    VAR   9          функция             0
-5    1                                 NUMB    LIT   17         global              1
-6    count                             NUMB    VAR   19         функция#0           0
-7    main                              NUMB    FUNC  32         global              -
-8    x                                 TXT     VAR   37         main                NULL
-9    2                                 NUMB    LIT   53         global              2
-10   0                                 NUMB    LIT   55         global              0
-11   3                                 NUMB    LIT   60         global              3
+2    функfn                            VOID    FUNC  1          global              параметров: 0
+3    main                              NUMB    FUNC  8          global              -
+4    x                                 TXT     VAR   13         main                NULL
+5    0                                 NUMB    LIT   26         global              0

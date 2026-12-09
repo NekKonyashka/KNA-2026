@@ -1,21 +1,16 @@
 ﻿#include "stdafx.h"
 using namespace std;
 
-//#define DO_TEST
-
 int _tmain(int argc, _TCHAR* argv[])
 {
     setlocale(LC_ALL, "rus");
-#ifdef DO_TEST
-    TEST::DoTests("../../tests");
-#else
     Parm::PARM parm;
     Log::LOG log = { L"",NULL };
 
     try {
         parm = Parm::getparm(argc, argv);
-        In::IN in = In::getin(parm.in);
         log = Log::getlog(parm.log);
+        In::IN in = In::getin(parm.in);
         LT::LexTable lextab = LT::Create(LT_MAXSIZE - 1);
 
         IT::IdTable idtab = IT::Create(TI_MAXSIZE - 1);
@@ -29,7 +24,6 @@ int _tmain(int argc, _TCHAR* argv[])
         bool parsed = mfst.start(trace);
         Log::Close(trace);
         if (!parsed) {
-            // все диагностики разбора попадают в журнал (на консоль их уже вывел Mfst::start)
             Error::ERROR err;
             bool any = false;
             for (short i = 0; i < MFST_DIAGN_NUMBER; i++) {
@@ -77,7 +71,6 @@ int _tmain(int argc, _TCHAR* argv[])
                 cout << "Семантический анализ прерван\n";
             }
             else if (diag.errors.empty()) {
-                cout << "Семантический анализ завершён без ошибок\n";
                 Out::OUT out = Out::getout(parm.out);
                 GEN::Generate(lextab, idtab, *out.stream);
                 Out::CloseFile(out);
@@ -93,10 +86,13 @@ int _tmain(int argc, _TCHAR* argv[])
         if (log.stream != NULL) {
             Log::WriteError(log, e);
         }
+        else {
+
+            cout << "Ошибка " << e.id << ": " << e.messages << endl;
+        }
     }
     if (log.stream != NULL) {
         Log::Close(log);
     }
-#endif
     return 0;
 }

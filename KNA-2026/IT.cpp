@@ -48,8 +48,7 @@ namespace IT {
 		return TI_NULLIDX;
 	}
 
-	//                                                            (                    ),
-	//                                 FindVisible                  .
+              
 	void AddLibrary(IdTable& idtable) {
 		Entry e;
 		e.idxfirstLE = -1;					                                

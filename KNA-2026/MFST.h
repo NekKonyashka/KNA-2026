@@ -16,106 +16,104 @@
     << std::setw(20) << std::left << " Стек" \
     << std::endl;
 
-// стек автомата; using ...::c открывает доступ к внутреннему контейнеру (нужен для getCSt)
 struct MFSTSTSTACK : public std::stack<short> {
     using std::stack<short>::c;
 };
 
 namespace MFST
 {
-    struct MfstState                        // состояние автомата (для сохранения)
+    struct MfstState                        
     {
-        short lenta_position;               // позиция на ленте
-        short nrule;                        // номер текущего правила
-        short nrulechain;                   // номер текущей цепочки, текущего правила
-        MFSTSTSTACK st;                     // стек автомата
+        short lenta_position;              
+        short nrule;                        
+        short nrulechain;                 
+        MFSTSTSTACK st;                  
         MfstState();
         MfstState(
-            short pposition,                // позиция на ленте
-            MFSTSTSTACK pst,                // стек автомата
-            short pnrulechain               // номер текущей цепочки, текущего правила
+            short pposition,                
+            MFSTSTSTACK pst,              
+            short pnrulechain               
         );
         MfstState(
-            short pposition,                // позиция на ленте
-            MFSTSTSTACK pst,                // стек автомата
-            short pnrule,                   // номер текущего правила
-            short pnrulechain               // номер текущей цепочки, текущего правила
+            short pposition,               
+            MFSTSTSTACK pst,             
+            short pnrule,                  
+            short pnrulechain               
         );
     };
 
-    // стек сохранённых состояний; using ...::c нужен для savededucation
     struct MFSTSTATE : public std::stack<MfstState> {
         using std::stack<MfstState>::c;
     };
 
-    struct Mfst                             // магазинный автомат
+    struct Mfst                             
     {
-        enum RC_STEP {                      // код возврата функции step
-            NS_OK,          // найдено правило и цепочка, цепочка записана в стек
-            NS_NORULE,      // не найдено правило грамматики (ошибка в грамматике)
-            NS_NORULECHAIN, // не найдена подходящая цепочка правила (ошибка в исходном коде)
-            NS_ERROR,       // неизвестный нетерминальный символ грамматики
-            TS_OK,          // тек. символ ленты == вершине стека, продвинулась лента, pop стека
-            TS_NOK,         // тек. символ ленты != вершине стека, восстановлено состояние
-            LENTA_END,      // текущая позиция ленты >= lenta_size
-            SURPRISE        // неожиданный код возврата (ошибка в step)
+        enum RC_STEP {                     
+            NS_OK,         
+            NS_NORULE,     
+            NS_NORULECHAIN,
+            NS_ERROR,      
+            TS_OK,        
+            TS_NOK,         
+            LENTA_END,     
+            SURPRISE        
         };
 
-        struct MfstDiagnosis                // диагностика
+        struct MfstDiagnosis                
         {
-            short lenta_position;           // позиция на ленте
-            RC_STEP rc_step;                // код завершения шага
-            short nrule;                    // номер правила
-            short nrule_chain;              // номер цепочки правила
+            short lenta_position;      
+            RC_STEP rc_step;              
+            short nrule;                
+            short nrule_chain;              
             MfstDiagnosis();
-            MfstDiagnosis(                  // диагностика
-                short plenta_position,      // позиция на ленте
-                RC_STEP prc_step,           // код завершения шага
-                short pnrule,               // номер правила
-                short pnrule_chain          // номер цепочки правила
+            MfstDiagnosis(                 
+                short plenta_position,  
+                RC_STEP prc_step,          
+                short pnrule,             
+                short pnrule_chain          
             );
-        } diagnosis[MFST_DIAGN_NUMBER];     // последние самые глубокие сообщения
+        } diagnosis[MFST_DIAGN_NUMBER];    
 
-        GRBALPHABET* lenta;                 // перекодированная (TS/NS) лента (из LEX)
-        short lenta_position;               // текущая позиция на ленте
-        short nrule;                        // номер текущего правила
-        short nrulechain;                   // номер текущей цепочки, текущего правила
-        short lenta_size;                   // размер ленты (вместе с символом дна '$')
-        GRB::Greibach grebach;              // грамматика Грейбах
-        LEX::lexer lex;                     // результат работы лексического анализатора
-        MFSTSTSTACK st;                     // стек автомата
-        MFSTSTATE storestate;               // стек для сохранения состояний
-        std::ofstream* trace;               // файл трассировки <журнал>.trace
+        GRBALPHABET* lenta;                
+        short lenta_position;          
+        short nrule;                       
+        short nrulechain;                   
+        short lenta_size;                  
+        GRB::Greibach grebach;             
+        LEX::lexer lex;                     
+        MFSTSTSTACK st;                    
+        MFSTSTATE storestate;               
+        std::ofstream* trace;               
 
         Mfst();
         Mfst(
-            LEX::lexer plex,                // результат работы лексического анализатора
-            GRB::Greibach pgrebach          // грамматика Грейбах
+            LEX::lexer plex,                
+            GRB::Greibach pgrebach         
         );
 
-        char* getCSt(char* buf);                                // получить содержимое стека
-        char* getCLenta(char* buf, short pos, short n = 25);    // лента: n символов с pos
-        char* getDiagnosis(short n, char* buf);                 // получить n-ую строку диагностики или ""
+        char* getCSt(char* buf);                                
+        char* getCLenta(char* buf, short pos, short n = 25);    
+        char* getDiagnosis(short n, char* buf);                 
         bool getdiagnosiserror(short n, Error::ERROR& er);
 
-        bool savestate();                                       // сохранить состояние автомата
-        bool reststate();                                       // восстановить состояние автомата
-        bool push_chain(                                        // поместить цепочку правила в стек
-            GRB::Rule::Chain chain                              // цепочка правила
+        bool savestate();                                    
+        bool reststate();                                  
+        bool push_chain(                                        
+            GRB::Rule::Chain chain                              
         );
-        RC_STEP step();                                         // выполнить шаг автомата
-        bool start(Log::LOG log);                               // запустить автомат, трассировка пишется в log.stream
+        RC_STEP step();                                        
+        bool start(Log::LOG log);                               
         bool savediagnosis(
-            RC_STEP pprc_step                                   // код завершения шага
+            RC_STEP pprc_step                                  
         );
 
-        struct Deducation                                       // вывод
+        struct Deducation                                       
         {
-            short size;                                         // количество шагов в выводе
-            short* nrules;                                      // номера правил грамматики
-            short* nrulechains;                                 // номера цепочек правил грамматики (nrules)
+            short size;                                         
+            short* nrules;                                      
+            short* nrulechains;                                 
             Deducation() { size = 0; nrules = 0; nrulechains = 0; };
         } deducation;
-        bool savededucation();                                  // сохранить дерево вывода
+        bool savededucation();                                  
     };
 };
