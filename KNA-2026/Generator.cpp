@@ -472,7 +472,6 @@ namespace GEN {
 			std::map<int, int>::iterator cs = callStart.find(i);
 			if (cs != callStart.end()) {                  
 				int semi = cs->second;
-				Line("; block call, line " + Num(e.sn));
 				IT::IDDATATYPE t = GenExpr(c, i, semi);
 				if (t != IT::VOID) {
 					Line("add esp, 4");                   

@@ -78,6 +78,9 @@ int _tmain(int argc, _TCHAR* argv[])
                 GEN::Generate(lextab, idtab, *out.stream);
                 Out::CloseFile(out);
                 cout << "Генерация кода завершена" << endl;
+                Log::WriteLog(log);
+                Log::WriteParm(log, parm);
+                Log::WriteIn(log,in);
             }
         }
     }
@@ -87,7 +90,7 @@ int _tmain(int argc, _TCHAR* argv[])
             Log::WriteError(log, e);
         }
         else{
-            cout << "\nОшибка" << e.id << ": " << e.messages << ", строка " << e.inext.line << ", позиция " << e.inext.col << endl;
+            cout << "\nОшибка " << e.id << ": " << e.messages << ", строка " << e.inext.line << ", позиция " << e.inext.col << endl;
         }
     } 
     if (log.stream != NULL) {

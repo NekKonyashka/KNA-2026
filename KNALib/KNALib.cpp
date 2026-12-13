@@ -10,7 +10,7 @@ namespace {
 	bool inited = false;
 	const int LINE_MAX_SIZE = 256;
 
-	void Init() {                                        // строки в программе хранятся в кодировке Windows-1251
+	void Init() {                                     
 		if (!inited) {
 			SetConsoleCP(1251);
 			SetConsoleOutputCP(1251);
@@ -36,8 +36,6 @@ namespace {
 		Write(h, "\r\n", 2);
 	}
 
-	// Чтение строки со стандартного ввода: в buf попадают первые max символов, остальные отбрасываются;
-	// символы \r и \n в результат не входят.
 	void ReadLine(char* buf, int max) {
 		HANDLE in = GetStdHandle(STD_INPUT_HANDLE);
 		int n = 0;
@@ -84,12 +82,12 @@ extern "C" int __stdcall power(int base, int exp) {
 	return (int)result;
 }
 
-// Длина строки без завершающего нулевого байта.
+
 extern "C" int __stdcall extent(const char* s) {
 	return Len(s);
 }
 
-// Оператор project для числа: десятичная запись и переход на новую строку.
+
 extern "C" void __stdcall outnum(int value) {
 	Init();
 	char buf[16];
@@ -106,15 +104,13 @@ extern "C" void __stdcall outnum(int value) {
 	WriteLine(GetStdHandle(STD_OUTPUT_HANDLE), buf + pos);
 }
 
-// Оператор project для строки: символы строки и переход на новую строку.
+
 extern "C" void __stdcall outtxt(const char* s) {
 	Init();
 	WriteLine(GetStdHandle(STD_OUTPUT_HANDLE), s);
 }
 
-// Оператор capture для числа: читается строка, число записывается в десятичной системе (допустим знак).
-// Некорректная запись даёт 0. Переполнение не контролируется: значение берётся по модулю 2^32 (для smallnumber
-// сгенерированный код сохраняет младшие 16 разрядов, то есть значение по модулю 2^16).
+
 extern "C" int __stdcall inpnum() {
 	Init();
 	char buf[LINE_MAX_SIZE];
@@ -143,13 +139,11 @@ extern "C" int __stdcall inpnum() {
 	return (int)(negative ? 0u - u : u);
 }
 
-// Оператор capture для строки: до нажатия Enter, не более 255 символов, лишние отбрасываются.
 extern "C" void __stdcall inptxt(char* buf) {
 	Init();
 	ReadLine(buf, 255);
 }
 
-// Копирование строки вместе с завершающим нулевым байтом (присваивание text, передача параметров text).
 extern "C" void __stdcall copytxt(char* dst, const char* src) {
 	int i = 0;
 	while ((dst[i] = src[i]) != '\0') {
@@ -157,7 +151,6 @@ extern "C" void __stdcall copytxt(char* dst, const char* src) {
 	}
 }
 
-// Ошибка времени выполнения: сообщение и завершение программы с кодом ошибки.
 extern "C" void __stdcall rterror(int code) {
 	Init();
 	HANDLE h = GetStdHandle(STD_ERROR_HANDLE);

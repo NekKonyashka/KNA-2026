@@ -253,10 +253,8 @@ main PROC
 	lea eax, v22_owner
 	push eax
 	call inptxt
-	; block call, line 46
 	push offset lit33
 	call fn_title
-	; block call, line 47
 	lea eax, v22_owner
 	push eax
 	call fn_title
@@ -284,7 +282,6 @@ L11:
 	push eax
 	pop eax
 	mov word ptr v31_peak, ax
-	; block call, line 53
 	call fn_pause
 	push dword ptr v34_k
 	push 1

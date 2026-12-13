@@ -56,7 +56,7 @@ namespace Log {
 		localtime_s(&localTime, &now);
 		char buffer[128];
 		strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", &localTime);
-		WriteLine(log, (char*)"---- Протокол ----- ", buffer, " ----- ", "\n", "");
+		WriteLine(log, (char*)"\n---- Протокол ----- ", buffer, " ----- ", "\n", "");
 	}
 	void WriteParm(LOG log, Parm::PARM parm) {
 		WriteLine(log, (wchar_t*)L"---- Параметры -----\n",
@@ -66,8 +66,8 @@ namespace Log {
 	}
 	void WriteIn(LOG log, In::IN in) {
 		char buf[1024];
-		sprintf_s(buf, sizeof(buf), "\nКоличество символов: %d\nПроигнорировано: %d\nКоличество строк: %d", in.size, in.ignor, in.lines);
-		WriteLine(log, (char*)"---- Исходные данные -----\n", buf, "");
+		sprintf_s(buf, sizeof(buf), "\nКоличество символов: %d\nКоличество строк: %d", in.size, in.lines);
+		WriteLine(log, (char*)"\n---- Исходные данные -----\n", buf, "");
 	}
 	void WriteError(LOG log, Error::ERROR error) {
 		if (!log.stream->is_open()) {

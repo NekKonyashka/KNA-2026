@@ -481,7 +481,9 @@ namespace LEX {
 				ent = &IT::GetEntry(it, lt_ent.idxTi);
 			}
 			else {
-				ent = &IT::GetEntry(it, LT::GetEntry(lt, pos + 1).idxTi);
+				unsigned int fi = LT::GetEntry(lt, pos + 1).idxTi;
+				if (fi == LT_TI_NULLIDX) return;
+				ent = &IT::GetEntry(it, fi);
 			}
 		}
 		else {

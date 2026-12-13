@@ -14,7 +14,9 @@ namespace In {
 		IN in{};
 
 		in.size = file.seekg(0, file.end).tellg();
-
+		if (in.size < 0 || in.size > IN_MAX_LEN_TEXT) {
+			ERROR_THROW(110);
+		}
 		char* buff = new char[in.size + 1];
 		std::string temp = "";
 

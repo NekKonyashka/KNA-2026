@@ -8,7 +8,6 @@ namespace Parm {
 		parm.in[0] = '\0';
 		parm.out[0] = '\0';
 		parm.log[0] = '\0';
-		wchar_t* in_ptr;
 		for (short i = 1; i < argc; ++i) {
 			if (wcslen(argv[i]) > PARM_MAX_SIZE) {
 				ERROR_THROW(104);
@@ -27,10 +26,19 @@ namespace Parm {
 			ERROR_THROW(100);
 		}
 		if (wcslen(parm.out) == 0) {
+			if (wcslen(parm.in) +
+				wcslen(PARM_OUT_DEFAULT_EXT) >= PARM_MAX_SIZE) {
+				ERROR_THROW(104);
+			}
 			wcscpy_s(parm.out, PARM_MAX_SIZE, parm.in);
 			wcscat_s(parm.out, PARM_MAX_SIZE, PARM_OUT_DEFAULT_EXT);
 		}
+
 		if (wcslen(parm.log) == 0) {
+			if (wcslen(parm.in) +
+				wcslen(PARM_LOG_DEFAULT_EXT) >= PARM_MAX_SIZE) {
+				ERROR_THROW(104);
+			}
 			wcscpy_s(parm.log, PARM_MAX_SIZE, parm.in);
 			wcscat_s(parm.log, PARM_MAX_SIZE, PARM_LOG_DEFAULT_EXT);
 		}
