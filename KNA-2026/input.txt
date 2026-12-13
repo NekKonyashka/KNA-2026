@@ -1,9 +1,78 @@
-fn функfn()->void
+fn average(total : number, cnt : number) -> number
+    ret total / cnt;                            ...целое среднее значение
 end
-
+ 
+fn checksum(v : number) -> number
+    s : number = 0;                             ...накопитель суммы цифр
+    t : number = v;                             ...рабочая копия числа
+    repeat : 6                                  ...хватает для шестизначных чисел
+        s := s + t # 10;                        ...прибавляем последнюю цифру
+        t := t / 10;                            ...и отбрасываем её
+    end
+    ret s;                                      ...контрольная цифра
+end
+ 
+fn unit() -> text
+    ret ' шт';                                  ...единица измерения
+end
+ 
+fn title(name : text) -> void
+    project name;                               ...выводим заголовок
+    project "Длина текста - ";
+    project extent(name);                       ...и его длину в символах
+end
+ 
+fn pause() -> void                              ...заглушка паузы между замерами
+end
+ 
+fn mark(grade : smallnumber) -> number
+    project 'Последний замер';
+    ret number(grade);                      ...оценка как обычное число
+end
+ 
 fn main() -> number
-x : text;
-capture x;
-project(x);
-ret 0;
+    owner : text;                               ...имя оператора
+    n : number = 101b;                          ...число замеров: 5 в двоичной записи
+    plan : number = n * 20;                     ...плановая сумма: по 20 на замер
+    project 'Число замеров - ';
+    project n;
+    project 'Текущий план - ';
+    project plan;
+    x : number;                                 ...текущий замер
+    total : number = 0;                         ...сумма замеров
+    peak : smallnumber = 0;                     ...последний замер в малом типе
+    project "Введите имя: ";
+    capture owner;                              ...ввод имени оператора
+    title('Отчёт "Датчик-1"');                  ...литерал с двойными кавычками внутри
+    title(owner);
+    repeat : n as k                             ...цикл по замерам, k - номер от нуля
+	project("Введите замер:	");
+        capture x;                              ...ввод замера
+        total := total + x;
+        peak := smallnumber(x);                 ...запоминаем последний замер
+        pause();
+        project k + 1;                          ...выводим номер замера
+    end
+    avg : number = average(total, n);           ...среднее значение
+    deficit : number = -total + plan;           ...недостача до плана, унарный минус
+    project 'Итого:';
+    project total;
+    project("Среднее:");
+    project(avg);
+    project('Дефицит:');
+    project(deficit);
+    project('Сумма цифр итоговой суммы замеров:');
+    project(checksum(total));
+    project('Комбинаций:');
+    project(power(2, n));                        ...два в степени n
+    project mark(peak);                                 ...вызов с неявной передачей
+    project(unit());
+    project "вывод ячеек";
+    repeat : 2 as row                           ...маркеры таблицы: строки
+        repeat : 2 as col                       ...и столбцы
+            project(row * 10 + col);             ...код ячейки
+        end
+    end
+    ret 0;
 end
+ 

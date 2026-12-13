@@ -13,7 +13,7 @@ namespace LT {
 	}
 
 	LexTable Create(int size) {
-		if (size >= LT_MAXSIZE) {
+		if (size < 0 || size >= LT_MAXSIZE) {
 			ERROR_THROW(113);
 		}
 		LexTable lt;

@@ -9,8 +9,8 @@ int _tmain(int argc, _TCHAR* argv[])
 
     try {
         parm = Parm::getparm(argc, argv);
-        log = Log::getlog(parm.log);
         In::IN in = In::getin(parm.in);
+        log = Log::getlog(parm.log);
         LT::LexTable lextab = LT::Create(LT_MAXSIZE - 1);
 
         IT::IdTable idtab = IT::Create(TI_MAXSIZE - 1);
@@ -18,12 +18,15 @@ int _tmain(int argc, _TCHAR* argv[])
 
         LEX::lexer lex = LEX::LexAnaliz(lextab, idtab, in.words);
         Log::WriteLexTable(log, lextab);
-
+        if (lex.lextable.size == 0) {
+            ERROR_THROW_IN(600, 1, 1);
+        }
         MFST::Mfst mfst = MFST::Mfst(lex, GRB::getGreibach());
         Log::LOG trace = Log::getextra(log, L".trace");
         bool parsed = mfst.start(trace);
         Log::Close(trace);
         if (!parsed) {
+            cout << "Синтаксическая ошибка\n";
             Error::ERROR err;
             bool any = false;
             for (short i = 0; i < MFST_DIAGN_NUMBER; i++) {
@@ -36,7 +39,7 @@ int _tmain(int argc, _TCHAR* argv[])
                 Error::ERROR general = Error::geterror(600);
                 Log::WriteError(log, general);
             }
-            cout << "Синтаксическая ошибка\n";
+
         }
         else {
             mfst.savededucation();
@@ -57,27 +60,24 @@ int _tmain(int argc, _TCHAR* argv[])
             }
             else {
                 cout << "Польская запись выражений не построена\n";
+                cout << "Семантический анализ прерван\n";
             }
             SEM::Finish(diag);
-
             Log::WriteIdTable(log, idtab);
             for (auto& w : diag.warnings) {
                 Log::WriteWarning(log, w);
             }
-            for (auto& e : diag.errors) {
-                Log::WriteError(log, e);
+            if (!diag.errors.empty()) {
+                cout << "Семантическая ошибка\n";
+                for (auto& e : diag.errors) {
+                    Log::WriteError(log, e);
+                }
             }
-            if (!polished) {
-                cout << "Семантический анализ прерван\n";
-            }
-            else if (diag.errors.empty()) {
+            else {
                 Out::OUT out = Out::getout(parm.out);
                 GEN::Generate(lextab, idtab, *out.stream);
                 Out::CloseFile(out);
                 cout << "Генерация кода завершена" << endl;
-            }
-            else {
-                cout << "Семантическая ошибка\n";
             }
         }
     }
@@ -86,11 +86,10 @@ int _tmain(int argc, _TCHAR* argv[])
         if (log.stream != NULL) {
             Log::WriteError(log, e);
         }
-        else {
-
-            cout << "Ошибка " << e.id << ": " << e.messages << endl;
+        else{
+            cout << "\nОшибка" << e.id << ": " << e.messages << ", строка " << e.inext.line << ", позиция " << e.inext.col << endl;
         }
-    }
+    } 
     if (log.stream != NULL) {
         Log::Close(log);
     }

@@ -7,6 +7,7 @@
 #include <iostream>
 #include <iomanip>
 
+#define MAX_PAREN_DEPTH 8
 #define _NUMBER "number"
 #define _TEXT "text"
 #define _VOID "void"
@@ -299,7 +300,7 @@ namespace LEX {
 	FST::FST typeStringLiteral((char*)"", 4,
 		FST::NODE(2,
 			FST::RELATION('\'', 1), FST::RELATION('\"', 2)),
-		FST::NODE(159,
+		FST::NODE(162,
 			FST::RELATION('a', 1), FST::RELATION('b', 1), FST::RELATION('c', 1), FST::RELATION('d', 1), FST::RELATION('e', 1), FST::RELATION('f', 1), FST::RELATION('g', 1), FST::RELATION('h', 1),
 			FST::RELATION('i', 1), FST::RELATION('j', 1), FST::RELATION('k', 1), FST::RELATION('l', 1), FST::RELATION('m', 1), FST::RELATION('n', 1), FST::RELATION('o', 1), FST::RELATION('p', 1),
 			FST::RELATION('q', 1), FST::RELATION('r', 1), FST::RELATION('s', 1), FST::RELATION('t', 1), FST::RELATION('u', 1), FST::RELATION('v', 1), FST::RELATION('w', 1), FST::RELATION('x', 1),
@@ -316,12 +317,12 @@ namespace LEX {
 			FST::RELATION('т', 1), FST::RELATION('у', 1), FST::RELATION('ф', 1), FST::RELATION('х', 1), FST::RELATION('ц', 1), FST::RELATION('ч', 1), FST::RELATION('ш', 1), FST::RELATION('щ', 1),
 			FST::RELATION('ъ', 1), FST::RELATION('ы', 1), FST::RELATION('ь', 1), FST::RELATION('э', 1), FST::RELATION('ю', 1), FST::RELATION('я', 1), FST::RELATION('0', 1), FST::RELATION('1', 1),
 			FST::RELATION('2', 1), FST::RELATION('3', 1), FST::RELATION('4', 1), FST::RELATION('5', 1), FST::RELATION('6', 1), FST::RELATION('7', 1), FST::RELATION('8', 1), FST::RELATION('9', 1),
-			FST::RELATION('!', 1), FST::RELATION('@', 1), FST::RELATION('#', 1), FST::RELATION('$', 1), FST::RELATION('%', 1), FST::RELATION('^', 1), FST::RELATION('&', 1), FST::RELATION('*', 1),
-			FST::RELATION('(', 1), FST::RELATION(')', 1), FST::RELATION('-', 1), FST::RELATION('_', 1), FST::RELATION('+', 1), FST::RELATION('=', 1), FST::RELATION('~', 1), FST::RELATION('`', 1),
-			FST::RELATION('{', 1), FST::RELATION('}', 1), FST::RELATION('\\', 1), FST::RELATION('|', 1), FST::RELATION(':', 1), FST::RELATION(';', 1), FST::RELATION(',', 1), FST::RELATION('/', 1),
+			FST::RELATION('!', 1), FST::RELATION('@', 1), FST::RELATION('#', 1), FST::RELATION('$', 1), FST::RELATION('%', 1), FST::RELATION('^', 1), FST::RELATION('&', 1), FST::RELATION('*', 1), FST::RELATION('[', 1),
+			FST::RELATION('(', 1), FST::RELATION(')', 1), FST::RELATION('-', 1), FST::RELATION('_', 1), FST::RELATION('+', 1), FST::RELATION('=', 1), FST::RELATION('~', 1), FST::RELATION('`', 1), FST::RELATION(']', 1),
+			FST::RELATION('{', 1), FST::RELATION('}', 1), FST::RELATION('\\', 1), FST::RELATION('|', 1), FST::RELATION(':', 1), FST::RELATION(';', 1), FST::RELATION(',', 1), FST::RELATION('.', 1), FST::RELATION('/', 1),
 			FST::RELATION('<', 1), FST::RELATION('>', 1), FST::RELATION('?', 1), FST::RELATION(' ', 1), FST::RELATION('\t', 1), FST::RELATION('"', 1),
 			FST::RELATION('\'', 3)),
-		FST::NODE(159,
+		FST::NODE(162,
 			FST::RELATION('a', 2), FST::RELATION('b', 2), FST::RELATION('c', 2), FST::RELATION('d', 2), FST::RELATION('e', 2), FST::RELATION('f', 2), FST::RELATION('g', 2), FST::RELATION('h', 2),
 			FST::RELATION('i', 2), FST::RELATION('j', 2), FST::RELATION('k', 2), FST::RELATION('l', 2), FST::RELATION('m', 2), FST::RELATION('n', 2), FST::RELATION('o', 2), FST::RELATION('p', 2),
 			FST::RELATION('q', 2), FST::RELATION('r', 2), FST::RELATION('s', 2), FST::RELATION('t', 2), FST::RELATION('u', 2), FST::RELATION('v', 2), FST::RELATION('w', 2), FST::RELATION('x', 2),
@@ -338,16 +339,14 @@ namespace LEX {
 			FST::RELATION('т', 2), FST::RELATION('у', 2), FST::RELATION('ф', 2), FST::RELATION('х', 2), FST::RELATION('ц', 2), FST::RELATION('ч', 2), FST::RELATION('ш', 2), FST::RELATION('щ', 2),
 			FST::RELATION('ъ', 2), FST::RELATION('ы', 2), FST::RELATION('ь', 2), FST::RELATION('э', 2), FST::RELATION('ю', 2), FST::RELATION('я', 2), FST::RELATION('0', 2), FST::RELATION('1', 2),
 			FST::RELATION('2', 2), FST::RELATION('3', 2), FST::RELATION('4', 2), FST::RELATION('5', 2), FST::RELATION('6', 2), FST::RELATION('7', 2), FST::RELATION('8', 2), FST::RELATION('9', 2),
-			FST::RELATION('!', 2), FST::RELATION('@', 2), FST::RELATION('#', 2), FST::RELATION('$', 2), FST::RELATION('%', 2), FST::RELATION('^', 2), FST::RELATION('&', 2), FST::RELATION('*', 2),
-			FST::RELATION('(', 2), FST::RELATION(')', 2), FST::RELATION('-', 2), FST::RELATION('_', 2), FST::RELATION('+', 2), FST::RELATION('=', 2), FST::RELATION('~', 2), FST::RELATION('`', 2),
-			FST::RELATION('{', 2), FST::RELATION('}', 2), FST::RELATION('\\', 2), FST::RELATION('|', 2), FST::RELATION(':', 2), FST::RELATION(';', 2), FST::RELATION(',', 2), FST::RELATION('/', 2),
+			FST::RELATION('!', 2), FST::RELATION('@', 2), FST::RELATION('#', 2), FST::RELATION('$', 2), FST::RELATION('%', 2), FST::RELATION('^', 2), FST::RELATION('&', 2), FST::RELATION('*', 2), FST::RELATION('[', 2),
+			FST::RELATION('(', 2), FST::RELATION(')', 2), FST::RELATION('-', 2), FST::RELATION('_', 2), FST::RELATION('+', 2), FST::RELATION('=', 2), FST::RELATION('~', 2), FST::RELATION('`', 2), FST::RELATION(']', 2),
+			FST::RELATION('{', 2), FST::RELATION('}', 2), FST::RELATION('\\', 2), FST::RELATION('|', 2), FST::RELATION(':', 2), FST::RELATION(';', 2), FST::RELATION(',', 2), FST::RELATION('.', 2), FST::RELATION('/', 2),
 			FST::RELATION('<', 2), FST::RELATION('>', 2), FST::RELATION('?', 2), FST::RELATION(' ', 2), FST::RELATION('\t', 2), FST::RELATION('\'', 2),
 			FST::RELATION('\"', 3)),
 		FST::NODE()
 	);
 
-	// Десятичный литерал (п. 1.8, таблица 1.5): 0 либо цифры, не начинающиеся с нуля.
-	// Состояние 0 - первая цифра, 1 - остальные цифры, 2 - конец (допускающее).
 	FST::FST typeDecNumber((char*)"", 3,
 		FST::NODE(19,
 			FST::RELATION('0', 2),
@@ -368,6 +367,7 @@ namespace LEX {
 		fst.string = s;
 		return FST::execute(fst);
 	}
+	static int parenDepth;         
 	std::vector<std::string> scopes = { "" };
 	int loopCounter = 0;
 	std::string currentScope = "";
@@ -436,10 +436,10 @@ namespace LEX {
 			case LEX_COMMA:
 			case LEX_LEFTHESIS: {
 				if (inHeader) {
-					ent = { firstLex, name, IT::IDDATATYPE::UNDEF, IT::IDTYPE::P, scopes.back() };
+					ent = { firstLex, name, IT::IDDATATYPE::UNDEF, IT::IDTYPE::P, scopes.back()};
 				}
 				else {
-					ent = { firstLex, name, IT::IDDATATYPE::UNDEF, IT::IDTYPE::V, scopes.back() };
+					ent = { firstLex, name, IT::IDDATATYPE::UNDEF, IT::IDTYPE::V,  scopes.back() };
 				}
 				break;
 			}
@@ -507,6 +507,7 @@ namespace LEX {
 
 	lexer LexAnaliz(LT::LexTable& lextable, IT::IdTable& idtable, std::vector<In::WORD>& words) {
 		inHeader = false;
+		parenDepth = 0;
 		scopes.assign(1, "");
 		loopCounter = 0;
 		for (int i = 0; i < words.size(); i++)
@@ -570,7 +571,7 @@ namespace LEX {
 			else if (Check(words[i].str, typeEnd))
 			{
 				LT::Entry ent = { LEX_END,  words[i].line };
-				if (scopes.size() >= 1) {
+				if (scopes.size() > 1) {
 					scopes.pop_back();
 				}
 				LT::Add(lextable, ent);
@@ -635,12 +636,16 @@ namespace LEX {
 			}
 			else if (Check(words[i].str, typeRightThesis))
 			{
-				LT::Entry ent = { LEX_RIGHTHESIS,  words[i].line };
+				if (parenDepth > 0) parenDepth--;
+				LT::Entry ent = { LEX_RIGHTHESIS, words[i].line };
 				LT::Add(lextable, ent);
 			}
 			else if (Check(words[i].str, typeLeftThesis))
 			{
-				LT::Entry ent = { LEX_LEFTHESIS,  words[i].line };
+				if (++parenDepth > MAX_PAREN_DEPTH) {
+					ERROR_THROW_IN(124, words[i].line, words[i].col);
+				}
+				LT::Entry ent = { LEX_LEFTHESIS, words[i].line };
 				LT::Add(lextable, ent);
 			}
 			else if (Check(words[i].str, typeSemicolon))

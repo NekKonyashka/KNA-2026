@@ -74,9 +74,10 @@ namespace Log {
 			ERROR_THROW(112);
 		}
 		char buf[1024];
-		sprintf_s(buf, sizeof(buf), "\nИнформация об ошибке:\nID - %d,\nсообщение - %s,\nпозиция - %d,\nномер строки - %d",
-			error.id, error.messages, error.inext.col, error.inext.line);
+		sprintf_s(buf, sizeof(buf), "\nОшибка %d: %s, строка %d, позиция %d\n",
+			error.id, error.messages, error.inext.line, error.inext.col);
 		*log.stream << buf;
+		std::cout << buf;
 	}
 
 	static std::string TypeName(IT::IDDATATYPE t) {
@@ -217,7 +218,7 @@ namespace Log {
 		for (unsigned short k = 0; k < mfst.storestate.size(); k++) {
 			MFST::MfstState state = mfst.storestate.c[k];
 			GRB::Rule rule = mfst.grebach.getRule(state.nrule);
-			*f.stream << std::left << std::setw(6) << k + 1 << std::setw(8) << state.lenta_position  << rule.getCRule(buf, state.nrulechain) << "\n";
+			*f.stream << std::left << std::setw(6) << k + 1 << std::setw(8) << state.lenta_position << rule.getCRule(buf, state.nrulechain) << "\n";
 		}
 		Close(f);
 	}

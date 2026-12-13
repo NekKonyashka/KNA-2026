@@ -1,7 +1,49 @@
 №    ИМЯ                               ТИП     ВИД   ИНДЕКС_ТЛ  ОБЛАСТЬ_ВИДИМОСТИ   ЗНАЧЕНИЕ
 0    power                             NUMB    FUNC  -1         global              параметров: 2 (NUMB, NUMB)
 1    extent                            NUMB    FUNC  -1         global              параметров: 1 (TXT)
-2    функfn                            VOID    FUNC  1          global              параметров: 0
-3    main                              NUMB    FUNC  8          global              -
-4    x                                 TXT     VAR   13         main                NULL
-5    0                                 NUMB    LIT   26         global              0
+2    average                           NUMB    FUNC  1          global              параметров: 2 (NUMB, NUMB)
+3    total                             NUMB    PARM  3          average             0
+4    cnt                               NUMB    PARM  7          average             0
+5    checksum                          NUMB    FUNC  20         global              параметров: 1 (NUMB)
+6    v                                 NUMB    PARM  22         checksum            0
+7    s                                 NUMB    VAR   28         checksum            0
+8    0                                 NUMB    LIT   32         global              0
+9    t                                 NUMB    VAR   34         checksum            0
+10   6                                 NUMB    LIT   42         global              6
+11   10                                NUMB    LIT   49         global              10
+12   unit                              TXT     FUNC  63         global              параметров: 0
+13   ' шт'                             TXT     LIT   69         global               шт
+14   title                             VOID    FUNC  73         global              параметров: 1 (TXT)
+15   name                              TXT     PARM  75         title               NULL
+16   "Длина текста - "                 TXT     LIT   85         global              Длина текста - 
+17   pause                             VOID    FUNC  95         global              параметров: 0
+18   mark                              NUMB    FUNC  102        global              параметров: 1 (SMLNUM)
+19   grade                             SMLNUM  PARM  104        mark                0
+20   'Последний замер'                 TXT     LIT   111        global              Последний замер
+21   main                              NUMB    FUNC  121        global              -
+22   owner                             TXT     VAR   126        main                NULL
+23   n                                 NUMB    VAR   130        main                0
+24   5                                 NUMB    LIT   134        global              5
+25   plan                              NUMB    VAR   136        main                0
+26   20                                NUMB    LIT   142        global              20
+27   'Число замеров - '                TXT     LIT   145        global              Число замеров - 
+28   'Текущий план - '                 TXT     LIT   151        global              Текущий план - 
+29   x                                 NUMB    VAR   156        main                0
+30   total                             NUMB    VAR   160        main                0
+31   peak                              SMLNUM  VAR   166        main                0
+32   "Введите имя: "                   TXT     LIT   173        global              Введите имя: 
+33   'Отчёт "Датчик-1"'                TXT     LIT   180        global              Отчёт "Датчик-1"
+34   k                                 NUMB    VAR   192        main#1              0
+35   "Введите замер:	"                 TXT     LIT   195        global              Введите замер:	
+36   1                                 NUMB    LIT   221        global              1
+37   avg                               NUMB    VAR   224        main                0
+38   deficit                           NUMB    VAR   235        main                0
+39   'Итого:'                          TXT     LIT   245        global              Итого:
+40   "Среднее:"                        TXT     LIT   252        global              Среднее:
+41   'Дефицит:'                        TXT     LIT   262        global              Дефицит:
+42   'Сумма цифр итоговой суммы замеров:'TXT     LIT   272        global              Сумма цифр итоговой суммы замеров:
+43   'Комбинаций:'                     TXT     LIT   285        global              Комбинаций:
+44   2                                 NUMB    LIT   292        global              2
+45   "вывод ячеек"                     TXT     LIT   312        global              вывод ячеек
+46   row                               NUMB    VAR   318        main#2              0
+47   col                               NUMB    VAR   323        main#2#3            0

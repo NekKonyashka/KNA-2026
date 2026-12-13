@@ -4,7 +4,7 @@
 
 namespace IT {
 	IdTable Create(int size) {
-		if (size <= 0) {
+		if (size < 0 || size >= TI_MAXSIZE) {
 			ERROR_THROW(116);
 		}
 		IdTable it;

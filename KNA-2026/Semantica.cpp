@@ -64,7 +64,7 @@ namespace SEM {
 
 	static bool InRange(long long v, IT::IDDATATYPE t) {
 		if (t == IT::SMNUM) return v >= -TI_SMNUMBER_MAXSIZE - 1 && v <= TI_SMNUMBER_MAXSIZE;
-		if (t == IT::NUM) return v >= INT_MIN && v <= INT_MAX;
+		if (t == IT::NUM) return v >= -TI_NUMBER_MAXSIZE - 1 && v <= TI_NUMBER_MAXSIZE;
 		return true;
 	}
 
